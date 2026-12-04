@@ -1,0 +1,48 @@
+# Fluid Responsive Layouts & Core Web Vitals
+
+Interfaces should adapt smoothly across viewports rather than compressing desktop sidebars onto mobile phones or leaving broken half-widths on tablets.
+
+## 1. Breakpoint & Reflow Architecture
+
+Plan explicit layout behavior across three tiers:
+
+| Tier | Width Range | Layout Pattern |
+| :--- | :--- | :--- |
+| **Compact (Phone)** | `< 640px` | Single-column stack, collapsible slide-over nav sheet, full-width primary buttons, compact spacing (`16px` page padding) |
+| **Medium (Tablet / Split Screen)** | `640px` to `1024px` | 2-column card grids, persistent rail or toggleable drawer, condensed table columns |
+| **Wide (Desktop)** | `> 1024px` | Full app shell (`240px` to `280px` sidebar + fluid workspace capped at `1440px` to `1600px`), multi-column split views |
+
+### Mobile Reflow Rules
+
+1. **Zero horizontal overflow**: Test at `360px`, `375px`, and `768px`. Prevent long URLs, code blocks, or flex items from overflowing by applying `min-w-0`, `overflow-wrap: anywhere`, and `overflow-x: auto` around wide code or data containers.
+2. **Fluid typography**: Use CSS `clamp()` for large display headings (for example `font-size: clamp(1.75rem, 3vw + 1rem, 3rem)`) so headlines scale proportionally without overflowing narrow screens. Keep body text at `15px` to `16px` and avoid micro labels under `11px`.
+3. **Touch target floor**: Ensure clickable links, icon buttons, pagination controls, and checkboxes provide at least `44x44px` hit targets on touch breakpoints (using padding or pseudo-elements if visual icons are compact).
+4. **Safe viewport height**: Use `min-height: 100dvh` instead of rigid `height: 100vh` so mobile browser address bars do not clip bottom controls or create double scrollbars.
+5. **Tables on narrow viewports**: Wrap data tables in an explicitly labeled horizontal scroll container (`overflow-x: auto`) or reformat rows into stacked key-value cards below `640px` when comparison across columns is not strictly required.
+
+---
+
+## 2. Core Web Vitals Engineering Rules
+
+### Largest Contentful Paint (LCP)
+
+- Give the primary hero `<img>` `fetchpriority="high"` and `decoding="async"`, and **never** add `loading="lazy"` to above-the-fold hero imagery.
+- Preload critical self-hosted font files (`<link rel="preload" as="font" crossorigin>`) or use `font-display: swap` / `optional` to avoid invisible text blocking initial paint.
+- Avoid putting synchronous third-party scripts in `<head>`; defer non-critical analytics or widgets.
+- Server-render or inline critical above-the-fold HTML instead of locking initial hero content behind a client-side splash spinner.
+
+### Cumulative Layout Shift (CLS)
+
+- Set explicit `width` and `height` HTML attributes (or CSS `aspect-ratio`) on every image, video, chart wrapper, and avatar.
+- Reserve fixed minimum dimensions (`min-height`) for asynchronously fetched widgets, skeletons, and banners so loaded data does not push surrounding buttons down while the user clicks.
+- Animate modals, drawers, and toasts using `transform` and `opacity` rather than inserting layout-shifting blocks at the top of the document flow.
+
+### Interaction to Next Paint (INP)
+
+- Keep click/input handlers light; debounce live filter inputs (`150ms` to `250ms`) when filtering large lists client-side.
+- Virtualize long tables or logs exceeding ~200 rows instead of mounting thousands of DOM nodes synchronously.
+- Use CSS transitions for hover and drawer states instead of JavaScript `requestAnimationFrame` loops for basic UI state.
+
+### Reporting Integrity
+
+Never invent or guess Lighthouse scores (`99/100`), LCP millisecond timings, or bundle size numbers. Report only real measurements obtained from running actual build, browser DevTools, or CLI tools.

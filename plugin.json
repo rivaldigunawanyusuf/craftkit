@@ -1,0 +1,14 @@
+{
+  "name": "craftkit",
+  "displayName": "CraftKit",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "description": "Engineering craft standards for UI design, WCAG AA accessibility, responsive layouts, Core Web Vitals, clear technical writing, and signal-only code comments.",
+  "author": {
+    "name": "Rivaldi Gunawan Yusuf",
+    "url": "https://github.com/rivaldigunawanyusuf"
+  },
+  "homepage": "https://github.com/rivaldigunawanyusuf/craftkit",
+  "repository": "https://github.com/rivaldigunawanyusuf/craftkit",
+  "license": "MIT"
+}

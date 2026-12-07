@@ -42,7 +42,7 @@ Read [references/design-tokens.md](references/design-tokens.md) for exact surfac
 - **Typography hierarchy**: Use size, weight (`400` regular, `500` medium, `600` semibold max), and ink roles (`primary`, `secondary`, `muted`) for hierarchy instead of ultra-heavy headings (`700` to `900`) or wide-tracked uppercase labels. Enable `tabular-nums` for metrics, tables, dates, and prices.
 - **Nested border radii**: Match concentric curvature with `innerRadius = max(4px, outerRadius - padding)`. Avoid turning every badge and panel into a full pill.
 - **Consistent icon system**: Keep the project's existing line icon set at uniform size (`16px` or `18px`) and stroke weight (`1.5px` to `1.75px`). Never use emojis as UI icons.
-- **Restrained motion**: Transition only GPU-friendly properties (`transform`, `opacity`, `color`, `background-color`, `border-color`) using short curves (`120ms` to `220ms`). Never use `transition: all` or animate layout geometry (`width`, `height`, `top`, `left`), and always honor `prefers-reduced-motion: reduce`.
+- **Purposeful motion and transitions**: Transition only GPU-friendly properties (`transform`, `opacity`, `clip-path`, `color`, `background-color`, `border-color`) across public showcase and admin workspace screens, using `scaleX`/`scaleY` for bar charts and `@starting-style` + `allow-discrete` for `<dialog>` top-layer panels. Never use `transition: all`, animate layout geometry (`width`, `height`, `top`, `left`), or block above-the-fold LCP with hidden reveal wrappers; include accessible Pause/Play controls on carousels > `5s` and honor `prefers-reduced-motion: reduce` cleanly. See [references/motion-and-animation.md](references/motion-and-animation.md).
 
 ---
 
@@ -108,5 +108,5 @@ Read [references/writing-and-copy.md](references/writing-and-copy.md) and [refer
 When working in a runnable project:
 1. Run the project build, typecheck, or test suite after final UI edits.
 2. Audit custom foreground/background color pairs with [scripts/contrast_audit.py](scripts/contrast_audit.py).
-3. Verify phone (`375px` to `390px`), tablet (`768px` to `820px`), and desktop (`1440px`) layouts for `>= 20px` header clearance and zero horizontal overflow, test keyboard navigation and confirmation dialogs on consequential actions, verify Light/Dark modes if present, wait for images and intro transitions to settle before taking QA screenshots, and check browser console output for runtime errors.
+3. Verify phone (`375px` to `390px`), tablet (`768px` to `820px`), and desktop (`1440px`) layouts for `>= 20px` header clearance and zero horizontal overflow, test keyboard navigation and confirmation dialogs on consequential actions, verify Light/Dark modes if present, verify `prefers-reduced-motion: reduce` leaves zero elements stuck at `opacity: 0`, wait for images and intro transitions to settle before taking QA screenshots, and check browser console output for runtime errors.
 4. Report only observed commands, counts, and verified behavior concisely.

@@ -1,7 +1,7 @@
 {
   "name": "craftkit",
   "displayName": "CraftKit",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "logo": "assets/logo.svg",
   "description": "Engineering craft standards for UI design, WCAG AA accessibility, responsive layouts, Core Web Vitals, clear technical writing, and signal-only code comments.",
   "author": {

@@ -27,6 +27,7 @@ craftkit/
 │       │   ├── accessibility-wcag.md
 │       │   ├── code-comments.md
 │       │   ├── design-tokens.md
+│       │   ├── motion-and-animation.md
 │       │   ├── product-patterns.md
 │       │   ├── responsive-and-cwv.md
 │       │   └── writing-and-copy.md

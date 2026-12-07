@@ -46,12 +46,18 @@ Read [references/design-tokens.md](references/design-tokens.md) for exact surfac
 
 ---
 
-## Pillar 2: Interactive Resilience
+## Pillar 2: Interactive Resilience & Product Patterns
+
+Read [references/product-patterns.md](references/product-patterns.md) for executive dashboard design, multi-portal privacy separation, confirmation guardrails, exports, curated hubs, and demo UX patterns.
 
 - **Zero dead controls**: Every visible button, tab, filter, link, modal trigger, and toggle must work end-to-end or stay disabled with a clear reason.
+- **Confirmation guardrails**: Require an accessible `<dialog>` confirmation modal (never `window.alert()` or `window.confirm()`) before sign-out, deletions, resets, reservations/cancellations, redemptions, payment verifications, renewals, moderation publishing, or mass broadcasts. Keep initial focus on `Cancel` and stack cleanly above parent detail modals.
 - **Four required UI states**: Every asynchronous or data-backed view must implement **Populated**, **Empty**, **Loading**, and **Error** states cleanly.
-- **Full theme parity**: When a dark/light toggle exists, verify text contrast, borders, form inputs, and charts in both modes.
-- **Honest data handling**: Never fabricate real company claims (customer logos, user counts, uptime guarantees, compliance badges, testimonials). For in-app demos and preview tables, use coherent domain-realistic sample records across list and detail views instead of placeholder tokens like `[X]` or `Lorem ipsum`.
+- **Executive decision focus & workflow split**: Lead executive overviews with concrete operational, financial, and engagement KPIs paired with actionable pending queues (omit developer trivia like speed/Lighthouse scores). Split dense admin tools into grouped sidebar menus and horizontal tabs rather than long single-page forms.
+- **Privacy-by-default portal boundaries**: Separate public discovery sites, private authenticated self-service portals (including `Ongoing` / `Coming Soon` / `Past` program lifecycles), and internal staff consoles. Keep residential addresses, dependents, and support requests hidden publicly, and distinguish peer-visible vs staff-coordinated metadata.
+- **Data portability & maintained resource hubs**: Support real `.xlsx`, `.pdf`, and `.csv` exports alongside validated CSV bulk imports where tables or personal records exist, dual-view `Library` + `A-Z Glossary` resource hubs with verification stamps and moderation queues, and interactive unit-cost calculators for metered messaging/email channels.
+- **Full theme parity**: Support Light, Dark, and OS-following System preferences without theme flash, verifying text contrast, borders, badges, modals, form inputs, and charts in both modes.
+- **Authoritative grounding & demo ergonomics**: Align public facts (pricing, accounts, contacts, leadership, history) strictly with verified source records rather than invented placeholder text, and label illustrative sample datasets transparently. On interactive demos, pre-fill sample credentials with role switchers and allow default-user portal entry while honoring explicit Sign Out.
 
 ---
 
@@ -77,7 +83,8 @@ Read [references/accessibility-wcag.md](references/accessibility-wcag.md) for se
 
 Read [references/responsive-and-cwv.md](references/responsive-and-cwv.md) for multi-breakpoint layout rules and Core Web Vitals engineering checks.
 
-- **Real breakpoint adaptation**: Design dedicated layouts for phone (`< 640px`), tablet/compact (`640px` to `1024px`), and desktop (`> 1024px`). Convert multi-column grids, sidebars, and wide tables gracefully (drawers, cards, or scrolled containers with sticky headers) with **zero horizontal page overflow**.
+- **Real breakpoint adaptation**: Design dedicated layouts for phone (`< 640px`), tablet/compact (`640px` to `1024px`), and desktop (`> 1024px`). Convert multi-column grids, sidebars, and wide tables gracefully (drawers, cards, or scrolled containers with sticky headers) with **zero horizontal page overflow**. Keep top/side/bottom shell clearance in one shared `<main>` wrapper so cards retain `>= 20px` clearance below compact sticky headers (never strip top padding with `md:pt-0` inside child views) and clear fixed mobile bottom bars.
+- **Media overlay badge zoning**: Keep corner tags and status pills clear of fallback banner headlines and dates (`pt-14` inset or in-flow placement) so badges never collide with text.
 - **Touch targets and legibility**: Interactive controls need `>= 44x44px` hit areas on touch viewports. Keep body copy legible and avoid labels smaller than `11px`. Use `dvh` or `min-h-screen` safely without clipping off-screen content on mobile browsers.
 - **Core Web Vitals discipline**:
   - Set explicit `width` and `height` (or `aspect-ratio`) on images, videos, and async slots to prevent layout shift (CLS).
@@ -101,5 +108,5 @@ Read [references/writing-and-copy.md](references/writing-and-copy.md) and [refer
 When working in a runnable project:
 1. Run the project build, typecheck, or test suite after final UI edits.
 2. Audit custom foreground/background color pairs with [scripts/contrast_audit.py](scripts/contrast_audit.py).
-3. Verify desktop (`1440px`) and mobile (`375px` to `390px`) layouts, keyboard navigation, Light/Dark modes if present, and browser console output for runtime errors.
+3. Verify phone (`375px` to `390px`), tablet (`768px` to `820px`), and desktop (`1440px`) layouts for `>= 20px` header clearance and zero horizontal overflow, test keyboard navigation and confirmation dialogs on consequential actions, verify Light/Dark modes if present, wait for images and intro transitions to settle before taking QA screenshots, and check browser console output for runtime errors.
 4. Report only observed commands, counts, and verified behavior concisely.

@@ -1,6 +1,6 @@
 {
   "name": "craftkit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Engineering craft standards for UI design, WCAG AA accessibility, responsive layouts, Core Web Vitals, clear technical writing, and signal-only code comments.",
   "author": {
     "name": "Rivaldi Gunawan Yusuf",

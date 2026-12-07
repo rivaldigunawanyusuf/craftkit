@@ -19,6 +19,8 @@ Plan explicit layout behavior across three tiers:
 3. **Touch target floor**: Ensure clickable links, icon buttons, pagination controls, and checkboxes provide at least `44x44px` hit targets on touch breakpoints (using padding or pseudo-elements if visual icons are compact).
 4. **Safe viewport height**: Use `min-height: 100dvh` instead of rigid `height: 100vh` so mobile browser address bars do not clip bottom controls or create double scrollbars.
 5. **Tables on narrow viewports**: Wrap data tables in an explicitly labeled horizontal scroll container (`overflow-x: auto`) or reformat rows into stacked key-value cards below `640px` when comparison across columns is not strictly required.
+6. **Single-source shell clearance**: Manage top, side, and bottom clearance in one shared `<main>` shell across phone, tablet (`640px` to `1024px`), and desktop (`> 1024px`) rather than stripping top padding (such as `md:pt-0`) inside child views while a compact sticky header is still visible at tablet widths. Maintain at least `20px` breathing room below sticky headers and sufficient bottom padding above fixed mobile navigation bars.
+7. **Media overlay badge zoning**: When positioning status pills or tags over card media containers (photos or gradient fallback banners), reserve top inset clearance (`pt-14` on stacked fallback headers) or group badges inside normal flow so corner pills never overlap headings or dates.
 
 ---
 

@@ -5,7 +5,7 @@ CraftKit is a multi-platform AI agent skill and plugin covering UI engineering c
 ## What Is Included
 
 - **Visual architecture**: 4px spacing scale, pre-verified light/dark neutral palettes (`Cool Slate` and `Warm Stone`), typography hierarchy rules, concentric radii, and reduced-motion-safe transitions.
-- **Interactive resilience**: Four required data states (`Populated`, `Empty`, `Loading`, `Error`), zero dead controls, theme parity, and honest placeholder rules.
+- **Interactive resilience & product patterns**: Four required data states (`Populated`, `Empty`, `Loading`, `Error`), zero dead controls, Light/Dark/System theme parity, confirmation guardrails, executive dashboards, multi-portal privacy boundaries, data exports, and curated knowledge hubs.
 - **Accessibility & contrast verification**: Semantic HTML defaults, keyboard contracts, and a standalone Python contrast checker.
 - **Fluid layout & performance**: Phone/tablet/desktop reflow rules, touch target sizing, zero horizontal overflow, and LCP/CLS/INP safeguards.
 - **Writing & code hygiene**: Direct prose standards, action-oriented UI micro-copy, and intent-only code comment rules.
@@ -27,6 +27,7 @@ craftkit/
 │       │   ├── accessibility-wcag.md
 │       │   ├── code-comments.md
 │       │   ├── design-tokens.md
+│       │   ├── product-patterns.md
 │       │   ├── responsive-and-cwv.md
 │       │   └── writing-and-copy.md
 │       └── scripts/

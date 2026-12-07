@@ -46,6 +46,7 @@ Choose native controls so keyboard navigation, screen-reader roles, and form sub
    - **Dropdown Menus**: Open via `Enter`, `Space`, or `ArrowDown`; move between items with `ArrowUp`/`ArrowDown`; dismiss on `Escape` or outside click.
    - **Tabs**: Support `ArrowLeft`/`ArrowRight` across tab triggers (`role="tablist"`, `role="tab"`, `aria-selected`, `role="tabpanel"`).
 4. **Skip link**: Long navigation headers on full web pages should include a skip-to-content link (`<a href="#main-content">Skip to main content</a>`) visible on focus.
+5. **Confirmation dialog safety contract**: Gate consequential and irreversible actions (sign-out, deletion, state reset, RSVP reservation or cancellation, reward redemption, payment verification, subscription renewal, publishing moderation items, and campaign dispatch) behind an accessible `<dialog>` confirmation modal rather than `window.alert()` or `window.confirm()`. Keep default initial focus on `Cancel` so accidental `Enter` presses do not trigger the mutation, stack confirmation dialogs in the top layer after any parent detail `<dialog>` in DOM order, distinguish `danger` from `primary` confirmation tones, and state the specific record, amount, or recipient count inside the dialog body.
 
 ---
 

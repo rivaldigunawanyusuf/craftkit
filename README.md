@@ -1,6 +1,6 @@
 # CraftKit
 
-CraftKit is a multi-platform AI agent skill and plugin (`v2.2.0`) defining token-efficient, universal software engineering standards for both functional reliability and artistic polish across **websites, web apps, mobile apps, desktop applications, games, interactive 2D/3D experiences, backend services, and CLI tools**.
+CraftKit is a multi-platform AI agent skill and plugin (`v2.2.1`) defining token-efficient, universal software engineering standards for both functional reliability and artistic polish across **websites, web apps, mobile apps, desktop applications, games, interactive 2D/3D experiences, backend services, and CLI tools**.
 
 ## What is included
 
@@ -37,7 +37,7 @@ Consult [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) first, then open on
 
 ## How CraftKit works
 
-1. **Scope-first L0/L1/L2 token budget**: [rules/AGENTS.md](rules/AGENTS.md) (`<= 1.6 KB`, ~400 tokens) sits in the static cached system prefix with explicit **zero unsolicited enhancements** rules, so bugfixes, API updates, and narrow tweaks stay surgical with zero extra skill reads and zero unrequested UI/animation churn.
+1. **Two-mode L0 scope gate (`~304` tokens)**: [rules/AGENTS.md](rules/AGENTS.md) sits in the static cached system prefix as an ultra-lean gate: on small bugfixes, API updates, or routine maintenance, CraftKit stays inactive so edits remain surgical with zero unrequested enhancements; Craft Mode opens [SKILL.md](skills/craftkit/SKILL.md) automatically only for new projects, new features/screens/scenes, audits, or explicit optimization/polish requests.
 2. **Compact L1 kernel with strict reference cap**: [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) (`<= 6.6 KB`, ~1,600 tokens) loads only for new screens, architecture/security/performance passes, or audits, and maps tasks to at most 1 or 2 targeted `references/` guides instead of bulk-loading all 17 manuals.
 3. **Pre-delivery QA**: Before wrapping up, agents verify builds/tests, security hygiene, real measured performance/frame/cache checks, hex contrast via `contrast_audit.py`, multi-viewport/platform ergonomics, reduced-motion safety, and honest reporting.
 

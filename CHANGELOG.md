@@ -2,6 +2,13 @@
 
 All notable changes to CraftKit are recorded in this file using Semantic Versioning.
 
+## 2.2.1 (2026-12-08)
+
+### Changed
+
+- Replaced the blanket L0 checklist in [rules/AGENTS.md](rules/AGENTS.md) with a strict two-mode gate (`1,154` bytes): Mode 1 keeps CraftKit inactive by default on small bugfixes, API updates, and routine maintenance so edits stay surgical without unrequested UI, animation, or refactoring churn; Mode 2 triggers [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) automatically only for new projects, new features/screens/scenes, audits, or explicit optimization/polish requests.
+- Aligned [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md), [README.md](README.md), `plugin.json`, and `.claude-plugin/plugin.json` to `v2.2.1`.
+
 ## 2.2.0 (2026-12-08)
 
 ### Added

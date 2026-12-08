@@ -1,7 +1,7 @@
 {
   "name": "craftkit",
-  "version": "1.2.0",
-  "description": "Engineering craft standards for UI design, purposeful motion, product architecture patterns, WCAG AA accessibility, responsive layouts, Core Web Vitals, clear technical writing, and signal-only code comments.",
+  "version": "1.3.0",
+  "description": "Engineering craft standards for UI design, structured audits, art direction, RTL localization, purposeful motion, product patterns, WCAG AA accessibility, responsive layouts, Core Web Vitals, technical writing, and signal-only code comments.",
   "author": {
     "name": "Rivaldi Gunawan Yusuf",
     "url": "https://github.com/rivaldigunawanyusuf"
@@ -12,8 +12,12 @@
   "keywords": [
     "ui-engineering",
     "design-system",
+    "design-audit",
+    "data-visualization",
     "motion",
     "animation",
+    "rtl",
+    "i18n",
     "product-patterns",
     "dark-mode",
     "accessibility",

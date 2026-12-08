@@ -2,6 +2,20 @@
 
 All notable changes to CraftKit are recorded in this file using Semantic Versioning.
 
+## 1.3.0 (2026-12-08)
+
+### Added
+
+- Added [skills/craftkit/references/visual-audit.md](skills/craftkit/references/visual-audit.md) with 3-tier audit triage, an ordered 8-layer visual polish pass (spacing, surface discipline, icons, numeric/copy hygiene, typography, hero composition, data-visualization hierarchy, and motion restraint), and a product substitution check.
+- Added [skills/craftkit/references/visual-media.md](skills/craftkit/references/visual-media.md) covering visual necessity rules, scene heroes with open copy space, coded product previews, art direction guides, consent-gated generation prompts, CSS mask edge blending, and throttled `IntersectionObserver`-paused canvas treatments.
+- Added [skills/craftkit/references/rtl-and-i18n.md](skills/craftkit/references/rtl-and-i18n.md) covering flow-relative logical CSS properties, selective directional icon mirroring, `<bdi>` bidirectional isolation, single numeral system formatting, zero-tracking connected script typography, and verbatim quoted text integrity.
+- Expanded [skills/craftkit/references/design-tokens.md](skills/craftkit/references/design-tokens.md) with the WCAG 2.2 AA verified `Deep Ink` light/dark ramp, shell navigation density metrics, typeface pairing options, button heights, dark inner top-edge highlights, and display-to-meta type scale.
+
+### Changed
+
+- Upgraded [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) to the 5-line Product Design Brief, 3-tier honest audit triage, focused single-moment richness rules, chart and stat-card hierarchy, RTL cross-references, and product distinctiveness verification.
+- Updated [rules/AGENTS.md](rules/AGENTS.md), [README.md](README.md), `plugin.json`, and `.claude-plugin/plugin.json` for `v1.3.0`.
+
 ## 1.2.0 (2026-12-08)
 
 ### Added

@@ -1,10 +1,10 @@
 # Design Tokens & Surface Scales
 
-Use existing project tokens first when working inside an established codebase. When starting from scratch, select one surface ramp below based on product character.
+Use existing project tokens first when working inside an established codebase. When starting from scratch, select one tinted surface ramp below matching the product domain. Keep operational workspaces on quiet neutral steps so charts and product imagery carry chromatic richness.
 
 ## 1. Surface & Ink Ramps (WCAG AA Pre-Verified)
 
-Every foreground/background pairing in the tables below meets WCAG 2.2 AA (`>= 4.5:1` for text, `>= 3.0:1` for interactive control borders).
+Every foreground/background pairing below meets WCAG 2.2 AA (`>= 4.5:1` for text and accents, `>= 3.0:1` for interactive control borders).
 
 ### Cool Slate (Tools, Dashboards, Developer Consoles)
 
@@ -39,46 +39,97 @@ Every foreground/background pairing in the tables below meets WCAG 2.2 AA (`>= 4
 | `accent-ink` | `#9a3412` | `#fb923c` | Editorial links and active markers |
 | `accent-fill` | `#9a3412` | `#c2410c` | Primary CTA fill (pair with `#ffffff` text) |
 
+### Deep Ink (Telemetry, Night Operations, Analytical Consoles)
+
+| Token Role | Light Hex | Dark Hex | Usage |
+| :--- | :--- | :--- | :--- |
+| `bg-canvas` | `#f5f7fb` | `#080c14` | Root viewport background |
+| `bg-surface` | `#ffffff` | `#101624` | Primary cards, panels, chart containers |
+| `bg-elevated` | `#ebeff6` | `#182133` | Sidebars, active rows, table headers |
+| `border-subtle` | `#dbe3ef` | `#243047` | Hairline dividers and frame strokes |
+| `border-control` | `#64748b` | `#64748b` | Input and control outlines (`>= 3.8:1` contrast) |
+| `ink-primary` | `#0f172a` | `#f1f5f9` | Headings, primary figures, main copy |
+| `ink-secondary` | `#334155` | `#cbd5e1` | Summaries and secondary labels |
+| `ink-muted` | `#475569` | `#94a3b8` | Axis labels, timestamps, muted metadata |
+| `accent-ink` | `#0f766e` | `#2dd4bf` | Active series highlights and inline links |
+| `accent-fill` | `#0f766e` | `#2dd4bf` | Primary CTA fill (pair with `#ffffff` on light, `#080c14` on dark) |
+
 ---
 
-## 2. Spacing Scale (4px Base)
+## 2. Spacing Scale & Navigation Density (`4px` Base)
 
-Stick to fixed increments and remove arbitrary pixel offsets like `13px` or `19px`:
+Stick to deliberate increments (`4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128`). Use `2px` adjustments only inside tight small controls or optical centering, and strip irregular offsets like `mt-[13px]` or `h-[31px]`.
 
 | Step | Value | Common Application |
 | :--- | :--- | :--- |
 | `space-1` | `4px` | Tight icon-to-badge gaps, inline micro padding |
-| `space-2` | `8px` | Icon-to-label spacing, dense sidebar row gaps |
-| `space-3` | `12px` | Compact control padding, stacked form helper spacing |
-| `space-4` | `16px` | Standard card padding (mobile), grid gutters |
+| `space-2` | `8px` | Icon-to-label gap, section-heading-to-first-item gap, sidebar item gaps |
+| `space-3` | `12px` | Compact control padding, stacked helper text separation |
+| `space-4` | `16px` | Compact panels, mobile page edge padding, tight grid gutters |
 | `space-5` | `20px` | Medium card padding, panel header spacing |
-| `space-6` | `24px` | Desktop card padding, sidebar section top margin |
-| `space-8` | `32px` | Section separation inside pages |
-| `space-12` | `48px` | Major layout group breaks |
-| `space-16` | `64px` | Landing section vertical padding (compact) |
-| `space-24` | `96px` | Landing hero vertical breathing room (desktop) |
+| `space-6` | `24px` | Desktop card padding, sidebar group top margin, page edge base |
+| `space-8` | `32px` | Wide desktop edge padding, in-page block separation |
+| `space-12` | `48px` | Major section breaks and compact mobile hero clearance |
+| `space-16` | `64px` | Marketing band vertical padding (compact) |
+| `space-24` | `96px` | Desktop hero vertical breathing room (`96px` to `128px`) |
+
+### Navigation & Workspace Shell Density
+
+- **App shell**: Desktop sidebar `240px` to `280px` wide; fluid content region capped between `1440px` and `1600px` with `24px` to `32px` page padding; compact sticky top bars `56px` to `64px` tall.
+- **Navigation rows**: Desktop pointer rows `32px` to `36px` tall (`2px` to `4px` row gaps), expanding to `44px` minimum height on coarse touch pointers; uniform fixed icon column width so labels align vertically.
+- **Section rhythm**: Place grouped headings closer to their own rows than to preceding groups (`24px` top spacing, `8px` bottom spacing).
+- **Dashboard chart proportions**: Make the primary chart `>= 2/3` of workspace width and `280px` to `360px` tall; pair beside a narrower ranked list or compact table rather than duplicate twin charts.
 
 ---
 
-## 3. Typography & Hierarchy
+## 3. Typography, Pairings & Numeric Format
 
-1. **Font pairing**: Use at most two font families per product: one primary UI sans (or editorial serif) plus one monospace face for code, keys, IDs, and tabular metrics.
-2. **Weights**: Rely on `400` (regular) for body and `500` (medium) for controls and section headings. Reserve `600` (semibold) for rare high-level emphasis. Avoid `700` to `900` weights in normal app chrome.
-3. **Letter spacing**: Keep tracking at `0` for `16px` and below; apply subtle `-0.015em` to `-0.025em` only on large display headlines (`>= 28px`). Avoid wide-tracked `UPPERCASE` micro-labels that reduce scannability.
-4. **Numeric alignment**: Apply `font-variant-numeric: tabular-nums` to KPI cards, invoice tables, timestamps, and prices so columns line up vertically.
+### Character-Driven Font Pairings
+
+Match typography to product domain character rather than defaulting blindly to one web font (for right-to-left scripts, select native families from [rtl-and-i18n.md](rtl-and-i18n.md)):
+
+| Character | Interface Family | Optional Partner |
+| :--- | :--- | :--- |
+| Technical, exact, structured | `Geist`, `IBM Plex Sans`, `Inter` | `Geist Mono`, `IBM Plex Mono`, `JetBrains Mono` |
+| Warm, approachable, clear | `Instrument Sans`, `DM Sans`, `Figtree` | `Instrument Serif` or `Newsreader` (display headlines only) |
+| Editorial, literary, publishing | `IBM Plex Sans` or `Instrument Sans` | `Newsreader`, `Instrument Serif`, or `Fraunces` (display only) |
+| Expressive, developer-forward | `Space Grotesk`, `Bricolage Grotesque` | Monospace face for short metadata |
+
+Reserve display serifs strictly for large headings (`>= 28px`), never buttons, table headers, or form labels.
+
+### Type Scale & Constraints
+
+| Role | Size | Line Height | Weight |
+| :--- | :--- | :--- | :--- |
+| Metadata, keycaps, counts | `12px` | `16px` | `400` (`mono` welcome) |
+| Secondary copy, captions | `13px` to `14px` | `20px` | `400` |
+| Body copy, navigation rows | `14px` to `15px` | `20px` to `22px` | `400` to `500` |
+| Brand wordmark | `16px` to `18px` | `1.0` | `500` to `600` |
+| Hero lead subtitle | `18px` to `20px` | `28px` to `30px` | `400` (`<= 36rem` measure) |
+| KPI / stat figures | `28px` to `32px` | `1.0` | `500` (`tabular-nums`) |
+| Page title | `28px` to `36px` | `1.15` | `400` to `500` |
+| Hero display headline | `56px` to `72px` (`36px` to `44px` mobile) | `1.02` to `1.08` | `400` to `500` |
+
+- **Weights & hierarchy**: Lean on `400` and `500` (`600` rarely) plus surface/ink contrast; avoid `700` to `900` headings in standard interface chrome, italic emphasis, and wide-tracked `UPPERCASE` labels.
+- **Tracking**: Keep `0` letter spacing on body and small UI text (`< 16px`), applying slight negative tracking (`-0.015em` to `-0.03em`) solely to large display headlines (`>= 28px`).
+- **Numeric consistency**: Enable `font-variant-numeric: tabular-nums` and standardize decimal precision across sibling figures (`$48,210` alongside `$124,860`, not mixed `$124,860.40`).
 
 ---
 
-## 4. Nested Radii & Elevation
+## 4. Nested Radii, Buttons & Surface Depth
 
 | Element | Outer Radius | Inner Element Guidance |
 | :--- | :--- | :--- |
-| Small controls (inputs, buttons) | `8px` | Inner icon chips `4px` (`padding: 4px`) |
-| Cards and list containers | `12px` to `16px` | Nested buttons/badges `6px` to `8px` |
-| Modals, drawers, feature shells | `16px` to `20px` | Inner cards `8px` to `12px` |
+| Tags, keycaps, mini icon chips | `4px` to `6px` | Match enclosing `4px` inner clearance |
+| Buttons, form inputs, rows | `8px` to `10px` | Inner icon chips `4px` |
+| Cards and list containers | `12px` to `16px` | Nested controls `6px` to `8px` |
+| Modals, drawers, feature shells | `14px` to `20px` | Nested cards `8px` to `12px` |
 
-- **Light theme depth**: Prefer `1px solid` hairline borders paired with tight neutral shadows (`0 1px 2px rgba(9, 9, 11, 0.05)`).
-- **Dark theme depth**: Separate layers by stepping background luminance (`#09090b` -> `#111114` -> `#18181b`) plus `1px` structural borders (`#27272a`) and an optional crisp top edge (`inset 0 1px 0 rgba(255, 255, 255, 0.06)`). Avoid neon or colored outer glows.
+Always satisfy `innerRadius = max(4px, outerRadius - padding)`, and avoid applying full pill rounding (`9999px`) uniformly to cards, search fields, and action buttons.
+
+- **Button sizing**: Size hero CTAs `44px` to `48px` tall (`16px` to `20px` horizontal padding) and dense desktop navigation actions `32px` to `36px` tall (`44px` touch floor on coarse pointers).
+- **Light theme depth**: Prefer `1px solid` hairline borders paired with tight neutral shadows (`0 1px 2px rgba(9, 9, 11, 0.05)` and `0 8px 24px rgba(9, 9, 11, 0.06)` for popovers).
+- **Dark theme depth**: Separate layers through luminance steps (`bg-canvas` -> `bg-surface` -> `bg-elevated`), subtle `1px` hairlines, and crisp inner top edge highlights (`inset 0 1px 0 rgba(255, 255, 255, 0.08)` on active rows or buttons). High-contrast off-white primary buttons (`#f1f5f9` fill with dark `#080c14` ink) often anchor dark toolbars cleaner than saturated fills. Avoid colored outer glows.
 
 ---
 
@@ -86,9 +137,10 @@ Stick to fixed increments and remove arbitrary pixel offsets like `13px` or `19p
 
 | Transition Type | Duration | Easing |
 | :--- | :--- | :--- |
-| Hover, focus ring, color change | `120ms` to `160ms` | `cubic-bezier(0.22, 1, 0.36, 1)` |
-| Popover, dropdown, tooltip | `160ms` to `220ms` | `cubic-bezier(0.22, 1, 0.36, 1)` |
-| Drawer, modal entrance | `240ms` to `320ms` | `cubic-bezier(0.22, 1, 0.36, 1)` |
-| Active button press feedback | `90ms` | `scale(0.98)` on pointer down |
+| Hover, press, focus ring, toggle | `120ms` to `180ms` | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| Popover, menu, tooltip, toast | `160ms` to `220ms` | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| Drawer, modal, sheet, entrance | `240ms` to `500ms` | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| Active button press feedback | `90ms` | `scale(0.97)` to `scale(0.98)` |
+| Stagger step across sibling items | `40ms` to `60ms` | Cap stagger chains at `6` items max (`<= 180ms` total) |
 
-Always wrap non-essential animations and transitions in `@media (prefers-reduced-motion: reduce)` so reduced-motion users see instant state transitions without spatial travel.
+Keep non-essential spatial motion gated behind `@media (prefers-reduced-motion: no-preference)`. See [motion-and-animation.md](motion-and-animation.md) for top-layer dialog and scroll-reveal patterns.

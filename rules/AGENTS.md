@@ -8,7 +8,7 @@ CraftKit governs UI engineering craft, accessibility, responsive layout behavior
 
 1. **UI, component, styling, and layout work**:
    - Read [skills/craftkit/SKILL.md](../skills/craftkit/SKILL.md) before writing or refactoring screens.
-   - Apply all standards inline while building: Light/Dark/System theme parity, confirmation dialogs before consequential actions, decision-focused dashboards and tabbed workspaces, multi-format exports where appropriate, purposeful GPU-composited motion with smooth image/panel/dialog transitions and reduced-motion parity, and single-source shell clearance across mobile, tablet, and desktop. Respect existing `DESIGN.md` or design-system tokens in the repository first.
+   - Apply all standards inline while building: honest 3-tier audit triage, quiet chrome with focused domain visuals and clean chart hierarchy, Light/Dark/System theme parity, confirmation dialogs before consequential actions, decision-focused dashboards and tabbed workspaces, multi-format exports where appropriate, purposeful GPU-composited motion with smooth image/panel/dialog transitions and reduced-motion parity, logical properties for RTL layouts when present, and single-source shell clearance across mobile, tablet, and desktop. Respect existing `DESIGN.md` or design-system tokens in the repository first.
    - Never stall normal implementation with mode questionnaires. Ask at most one targeted question only if greenfield product direction is genuinely unclear.
 
 2. **Prose, documentation, commit messages, PR descriptions, and UI strings**:

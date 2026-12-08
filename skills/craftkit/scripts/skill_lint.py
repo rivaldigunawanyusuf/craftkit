@@ -37,6 +37,7 @@ def check_manifests(root: Path, errors: list[str]) -> None:
         root / "plugin.json",
         root / ".claude-plugin" / "plugin.json",
     ]
+    versions: dict[str, str] = {}
     for path in manifest_paths:
         if not path.is_file():
             errors.append(f"Missing manifest: {path.relative_to(root)}")
@@ -50,6 +51,12 @@ def check_manifests(root: Path, errors: list[str]) -> None:
             val = data.get(key)
             if not isinstance(val, str) or not val.strip():
                 errors.append(f"Missing or empty '{key}' in {path.relative_to(root)}")
+            elif key == "version":
+                versions[str(path.relative_to(root))] = val.strip()
+
+    if len(versions) == len(manifest_paths) and len(set(versions.values())) > 1:
+        summary = ", ".join(f"{k}={v}" for k, v in versions.items())
+        errors.append(f"Manifest version mismatch: {summary}")
 
 
 def check_skill_frontmatter(root: Path, errors: list[str]) -> None:
@@ -78,6 +85,8 @@ def check_skill_frontmatter(root: Path, errors: list[str]) -> None:
 def check_markdown_links_and_dashes(root: Path, errors: list[str]) -> None:
     md_files = [
         root / "README.md",
+        root / "CHANGELOG.md",
+        root / "CONTRIBUTING.md",
         root / "rules" / "AGENTS.md",
         root / "skills" / "craftkit" / "SKILL.md",
         *sorted((root / "skills" / "craftkit" / "references").glob("*.md")),

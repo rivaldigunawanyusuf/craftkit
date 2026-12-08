@@ -1,7 +1,7 @@
 {
   "name": "craftkit",
   "version": "1.2.0",
-  "description": "Engineering craft standards for UI design, WCAG AA accessibility, responsive layouts, Core Web Vitals, clear technical writing, and signal-only code comments.",
+  "description": "Engineering craft standards for UI design, purposeful motion, product architecture patterns, WCAG AA accessibility, responsive layouts, Core Web Vitals, clear technical writing, and signal-only code comments.",
   "author": {
     "name": "Rivaldi Gunawan Yusuf",
     "url": "https://github.com/rivaldigunawanyusuf"
@@ -12,6 +12,10 @@
   "keywords": [
     "ui-engineering",
     "design-system",
+    "motion",
+    "animation",
+    "product-patterns",
+    "dark-mode",
     "accessibility",
     "wcag",
     "responsive-design",

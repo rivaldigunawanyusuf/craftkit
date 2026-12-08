@@ -2,6 +2,19 @@
 
 All notable changes to CraftKit are recorded in this file using Semantic Versioning.
 
+## 2.2.0 (2026-12-08)
+
+### Added
+
+- Added [skills/craftkit/references/reference-replication.md](skills/craftkit/references/reference-replication.md) covering 1:1 faithful screen/URL reproduction and measured `DESIGN.md` extraction (data-only input guardrails, partial-screenshot honesty, crisp inline SVG icon checks, measured media placeholders, and `90%`/`110%` zoom verification).
+
+### Changed
+
+- Strengthened [skills/craftkit/references/writing-and-copy.md](skills/craftkit/references/writing-and-copy.md) with structural tell catalogs, voice preservation and sample-cadence matching, cluster thresholds, rewrite modes (`Pasted`, `File`, `Embedded`), and prompt-injection data isolation.
+- Strengthened [skills/craftkit/references/code-comments.md](skills/craftkit/references/code-comments.md) with signature-echo and block-end deletion rules plus the 1-to-2 line constraint on valid comments.
+- Strengthened [skills/craftkit/references/accessibility-wcag.md](skills/craftkit/references/accessibility-wcag.md), [skills/craftkit/references/responsive-and-cwv.md](skills/craftkit/references/responsive-and-cwv.md), and [skills/craftkit/references/visual-audit.md](skills/craftkit/references/visual-audit.md) with unrounded contrast checks, `200%` text-zoom/on-screen keyboard reflow, base-layer pointer cursor parity, content-driven multi-state breakpoints, and trust-claim vs sample-data separation.
+- Updated [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md), [README.md](README.md), `plugin.json`, and `.claude-plugin/plugin.json` for `v2.2.0`.
+
 ## 2.1.1 (2026-12-08)
 
 ### Changed

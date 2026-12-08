@@ -33,7 +33,7 @@ Apply fixes in this sequence across the active view before moving to the next la
 4. **Copy & numeric hygiene**:
    - Replace vague filler openings and casual greeting headers (`Welcome back!`) with specific screen context or reporting period titles (`Revenue overview · Q4`).
    - Remove exclamation marks (`!`) and trailing periods on headings, subheadings, button labels, stats, and short UI hints. Replace wordy input placeholders (`Search anything...`) with crisp scope labels (`Search orders`).
-   - Pair every metric change with a concrete baseline (`+14% vs prior 30d`), standardize decimal formatting across sibling stats (do not mix `$48,210` next to `$124,860.40`), and verify or remove unbacked claims (`10x faster`, `10,000+ teams`). Replace placeholder figures (`[X]`, `123,456`) with plausible domain examples.
+   - Pair every metric change with a concrete baseline (`+14% vs prior 30d`), standardize decimal formatting across sibling stats (do not mix `$48,210` next to `$124,860.40`), and separate trust claims from sample UI data: omit or verify external social proof (customer counts, uptime claims, logos, testimonials; never invent them), while keeping in-app preview tables filled with coherent domain-realistic sample records (rather than `[X]` or `123,456`) that are never framed as real customer traction.
 5. **Typography & formatting**:
    - Limit interface chrome to weights `400` and `500` (`600` rarely); avoid ultra-heavy `700` to `900` headings, wide-tracked `UPPERCASE` micro-labels, italics for emphasis, and negative letter spacing on text under `16px`.
    - Enable `font-variant-numeric: tabular-nums` across financial figures, metrics, dates, and table columns.

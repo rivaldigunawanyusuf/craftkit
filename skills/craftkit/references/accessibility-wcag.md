@@ -18,7 +18,9 @@ python3 skills/craftkit/scripts/contrast_audit.py "#52525b" "#fafafa"
 python3 skills/craftkit/scripts/contrast_audit.py --pair "#18181b:#ffffff" --pair "#71717a:#18181b" --level ui
 ```
 
-When text overlays photography, illustrations, or charts, place a gradient scrim (`rgba(9, 9, 11, 0.65)` for light text) behind the text container and measure contrast against the lightest pixel behind the text.
+When text overlays photography, illustrations, or charts, place a gradient scrim (`rgba(9, 9, 11, 0.65)` for light text) behind the text container and measure contrast against the worst-case pixel behind the text. Always compare unrounded WCAG ratios (`4.498:1` displays as `4.50` yet still fails the `4.5:1` AA floor).
+
+Never rely on color hue alone for errors, success, or status badges; pair every color cue with clear text, an icon, or a pattern so colorblind and forced-colors users receive the exact same meaning.
 
 ---
 
@@ -54,5 +56,6 @@ Choose native controls so keyboard navigation, screen-reader roles, and form sub
 
 - **Icon-only buttons**: Always provide an accessible name via `aria-label` (for example `aria-label="Close settings dialog"`) and mark decorative inner SVG icons with `aria-hidden="true"`.
 - **Live feedback**: Announce async toast messages, form error summaries, and loading completions using `aria-live="polite"` (or `role="alert"` for urgent validation errors).
-- **Cursor cues**: Apply `cursor: pointer` on enabled interactive elements and `cursor: not-allowed` (paired with `disabled` or `aria-disabled="true"`) on disabled controls.
+- **Cursor cues**: Set `cursor: pointer` once in the base CSS layer for enabled native interactive controls (`button`, `summary`, `select`, checkbox/radio labels, `[role="button"]`), since CSS resets such as Tailwind preflight default `<button>` to an arrow cursor; pair disabled controls with `cursor: not-allowed` and `disabled` or `aria-disabled="true"`.
+- **Zoom & mobile keyboard reflow**: Verify layouts hold cleanly at `200%` text zoom without `overflow: hidden` clipping expanding text, and ensure focused mobile form inputs scroll visibly above the on-screen keyboard with adequate bottom clearance.
 - **Document metadata**: Include `<html lang="...">`, unique `<title>`, one `<h1>` per view, valid heading nesting (`h1 -> h2 -> h3` without skipped levels), and do not disable pinch-to-zoom (`maximum-scale=1` or `user-scalable=no`).

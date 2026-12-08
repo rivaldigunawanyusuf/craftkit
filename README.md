@@ -1,6 +1,6 @@
 # CraftKit
 
-CraftKit is a multi-platform AI agent skill and plugin (`v2.1.1`) defining token-efficient, universal software engineering standards for both functional reliability and artistic polish across **websites, web apps, mobile apps, desktop applications, games, interactive 2D/3D experiences, backend services, and CLI tools**.
+CraftKit is a multi-platform AI agent skill and plugin (`v2.2.0`) defining token-efficient, universal software engineering standards for both functional reliability and artistic polish across **websites, web apps, mobile apps, desktop applications, games, interactive 2D/3D experiences, backend services, and CLI tools**.
 
 ## What is included
 
@@ -26,6 +26,7 @@ Consult [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) first, then open on
 | [accessibility-wcag.md](skills/craftkit/references/accessibility-wcag.md) | WCAG 2.2 AA contrast thresholds, native semantics, keyboard contracts, focus management, document landmarks | Reviewing contrast, dialogs, drawers, tabs, forms, or heading hierarchy |
 | [rtl-and-i18n.md](skills/craftkit/references/rtl-and-i18n.md) | Logical CSS properties, selective icon mirroring, `<bdi>` isolation, consistent numeral systems, Arabic/Hebrew/Persian typography | Building or auditing right-to-left (`rtl`) or mixed bidirectional scripts |
 | [responsive-and-cwv.md](skills/craftkit/references/responsive-and-cwv.md) | Compact/medium/wide layout adaptation, shared shell clearance, touch sizing, media aspect locking, LCP/CLS/INP checks | Building multi-breakpoint layouts or diagnosing reflow and layout shift |
+| [reference-replication.md](skills/craftkit/references/reference-replication.md) | 1:1 screenshot/URL faithful reproduction, data-only boundaries, partial-shot honesty, measured `DESIGN.md` extraction, `90%`/`110%` zoom checks | Replicating a visual reference 1:1 or extracting a measured `DESIGN.md` spec |
 | [performance-optimization.md](skills/craftkit/references/performance-optimization.md) | `AVIF`/`WebP` `<picture>` delivery, responsive `srcset`, simultaneous stacked crossfades, idle `img.decode()` warming, `content-visibility`, HTTP cache headers | Optimizing slow web image swaps, asset payloads, INP lag, or caching |
 | [systems-performance.md](skills/craftkit/references/systems-performance.md) | Profiling discipline, `60`/`120fps` frame budgets, allocation-clean loops, batching/LOD/GPU textures, streaming, concurrency, `N+1` query elimination, battery care | Tuning runtime speed, frame pacing, RAM, startup, or backend queries |
 | [security-and-privacy.md](skills/craftkit/references/security-and-privacy.md) | Boundary validation, SQL/command/XSS/traversal defense, default-deny auth, server authority, WebView IPC isolation, secret hygiene, PII redaction | Designing auth, APIs, IPC bridges, file handlers, uploads, or multiplayer checks |
@@ -37,7 +38,7 @@ Consult [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) first, then open on
 ## How CraftKit works
 
 1. **Scope-first L0/L1/L2 token budget**: [rules/AGENTS.md](rules/AGENTS.md) (`<= 1.6 KB`, ~400 tokens) sits in the static cached system prefix with explicit **zero unsolicited enhancements** rules, so bugfixes, API updates, and narrow tweaks stay surgical with zero extra skill reads and zero unrequested UI/animation churn.
-2. **Compact L1 kernel with strict reference cap**: [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) (`<= 6.6 KB`, ~1,500 tokens) loads only for new screens, architecture/security/performance passes, or audits, and maps tasks to at most 1 or 2 targeted `references/` guides instead of bulk-loading all 16 manuals.
+2. **Compact L1 kernel with strict reference cap**: [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) (`<= 6.6 KB`, ~1,600 tokens) loads only for new screens, architecture/security/performance passes, or audits, and maps tasks to at most 1 or 2 targeted `references/` guides instead of bulk-loading all 17 manuals.
 3. **Pre-delivery QA**: Before wrapping up, agents verify builds/tests, security hygiene, real measured performance/frame/cache checks, hex contrast via `contrast_audit.py`, multi-viewport/platform ergonomics, reduced-motion safety, and honest reporting.
 
 ## Repository structure
@@ -61,6 +62,7 @@ craftkit/
 │       │   ├── motion-and-animation.md    # Motion tiers, media swaps, dialogs, reduced motion
 │       │   ├── performance-optimization.md # AVIF/WebP media, pre-decode, caching, INP
 │       │   ├── product-patterns.md        # Dashboards, portals, confirmations, exports
+│       │   ├── reference-replication.md   # 1:1 clones, measured DESIGN.md, zoom checks
 │       │   ├── reliability-and-testing.md # Fault tolerance, atomic saves, test strategy
 │       │   ├── responsive-and-cwv.md      # Breakpoints, clearance, touch targets, CWV
 │       │   ├── rtl-and-i18n.md            # RTL mirroring, bidi isolation, script typography

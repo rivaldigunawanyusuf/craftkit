@@ -25,6 +25,7 @@ Cross-platform defaults for functional and artistic software using tiered loadin
 | :--- | :--- |
 | Spacing, palettes, type, radii, nav density | [design-tokens.md](references/design-tokens.md) |
 | Visual audit triage, 8-layer polish, chart hierarchy | [visual-audit.md](references/visual-audit.md) |
+| 1:1 UI clone or measured `DESIGN.md` extraction | [reference-replication.md](references/reference-replication.md) |
 | Hero scenes, product previews, artwork, canvas | [visual-media.md](references/visual-media.md) |
 | Motion pacing, crossfades, `<dialog>`, scroll reveals | [motion-and-animation.md](references/motion-and-animation.md) |
 | Mobile, desktop, game feel, 2D/3D audio, CLIs | [cross-platform-and-games.md](references/cross-platform-and-games.md) |
@@ -54,6 +55,6 @@ Cross-platform defaults for functional and artistic software using tiered loadin
 
 1. Run build, typecheck, linter, and tests after the final edit.
 2. Check boundary validation, server auth, secret hygiene, and error redaction on backend/IPC/auth changes.
-3. Verify real performance (`AVIF`/`WebP` `currentSrc`, `Cache-Control`, swap smoothness, or profiled frame/RAM/query timings).
-4. For visual UI: audit custom hex pairs via `contrast_audit.py`, check phone/tablet/desktop overflow, safe areas, dialogs, Light/Dark, RTL if used, `prefers-reduced-motion: reduce`, and console errors.
+3. Verify real perf (`AVIF`/`WebP` `currentSrc`, `Cache-Control`, swaps, or frame/RAM/query timings).
+4. For visual UI: check custom hex pairs (`contrast_audit.py`), viewport reflow, safe areas, dialogs, Light/Dark, RTL, `prefers-reduced-motion: reduce`, and console.
 5. Report only directly observed commands, numbers, and verified results.

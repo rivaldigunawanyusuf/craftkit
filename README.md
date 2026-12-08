@@ -1,6 +1,6 @@
 # CraftKit
 
-CraftKit is a multi-platform AI agent skill and plugin (`v2.0.0`) defining universal software engineering standards for both functional reliability and artistic polish across **websites, web apps, mobile apps, desktop applications, games, interactive 2D/3D experiences, backend services, and CLI tools**.
+CraftKit is a multi-platform AI agent skill and plugin (`v2.1.0`) defining token-efficient, universal software engineering standards for both functional reliability and artistic polish across **websites, web apps, mobile apps, desktop applications, games, interactive 2D/3D experiences, backend services, and CLI tools**.
 
 ## What is included
 
@@ -36,8 +36,8 @@ Consult [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) first, then open on
 
 ## How CraftKit works
 
-1. **Always-on router**: [rules/AGENTS.md](rules/AGENTS.md) activates domain-appropriate craft standards inline across visuals/UI/apps/games, web/systems performance, security/architecture/reliability, prose, and code comments without overriding repo architecture or security policies.
-2. **Progressive disclosure**: [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) provides the 7 engineering pillars, domain routing table, and 5-line Design/Creative Brief workflow, loading deeper reference files strictly on demand.
+1. **Tiered L0/L1/L2 token budget**: [rules/AGENTS.md](rules/AGENTS.md) (`<= 1.6 KB`, ~350 tokens) stays loaded in the static cached system prefix with all universal invariants so routine bugfixes and single-file tweaks require zero extra skill reads.
+2. **Compact L1 kernel with strict reference cap**: [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) (`<= 6.6 KB`, ~1,500 tokens) loads only for new screens, architecture/security/performance passes, or audits, and maps tasks to at most 1 or 2 targeted `references/` guides instead of bulk-loading all 16 manuals.
 3. **Pre-delivery QA**: Before wrapping up, agents verify builds/tests, security hygiene, real measured performance/frame/cache checks, hex contrast via `contrast_audit.py`, multi-viewport/platform ergonomics, reduced-motion safety, and honest reporting.
 
 ## Repository structure
@@ -122,7 +122,7 @@ Exit codes: `0` when every pair passes, `1` when any pair fails, and `2` on inva
 
 ### Repository linter
 
-Validate JSON manifests, version parity between `plugin.json` and `.claude-plugin/plugin.json`, `SKILL.md` frontmatter, reference module coverage in `SKILL.md` and `README.md`, `AGENTS.md` size limits, internal markdown links across root and skill files, local machine paths, and punctuation/emoji rules:
+Validate JSON manifests, version parity between `plugin.json` and `.claude-plugin/plugin.json`, `SKILL.md` frontmatter, reference module coverage in `SKILL.md` and `README.md`, `AGENTS.md` and `SKILL.md` token/byte budgets, internal markdown links across root and skill files, local machine paths, and punctuation/emoji rules:
 
 ```bash
 python3 skills/craftkit/scripts/skill_lint.py

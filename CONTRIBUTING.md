@@ -11,8 +11,8 @@ Keep every rule, example, and script portable across teams and codebases.
 
 ## Where changes belong
 
-- **[rules/AGENTS.md](rules/AGENTS.md)**: Keep concise (`<= 45` lines). Summarize high-signal always-on triggers and point to `SKILL.md` for details.
-- **[skills/craftkit/SKILL.md](skills/craftkit/SKILL.md)**: Maintain the 7 pillars, domain routing table, design workflow, and verification checklist without exceeding focused summary length.
+- **[rules/AGENTS.md](rules/AGENTS.md)**: Keep ultra-lean (`<= 30` lines and `<= 1,600` bytes). Encode core invariants directly with an explicit L0 skip-read rule so routine tasks avoid extra file reads.
+- **[skills/craftkit/SKILL.md](skills/craftkit/SKILL.md)**: Keep the L1 kernel compact (`<= 6,600` bytes) with the 7 pillars, 1-to-2 file reference budget, single-task lookup table, and verification checklist.
 - **[skills/craftkit/references/](skills/craftkit/references/design-tokens.md)**: Place detailed tokens, CSS patterns, product matrices, and examples inside focused topic guides rather than inflating `SKILL.md`.
 - **[plugin.json](plugin.json) & [.claude-plugin/plugin.json](.claude-plugin/plugin.json)**: Keep both plugin manifests synchronized on the exact same semantic `version` whenever releasing changes, and record user-facing additions in [CHANGELOG.md](CHANGELOG.md).
 

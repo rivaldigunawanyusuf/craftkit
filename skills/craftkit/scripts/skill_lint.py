@@ -18,7 +18,9 @@ LOCAL_PATH_PATTERNS = (
 PROSE_DASH_RE = re.compile(r"[\u2013\u2014]")
 EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 IGNORED_PARTS = {".git", "__pycache__", "node_modules", ".venv", "venv"}
-MAX_AGENTS_LINES = 45
+MAX_AGENTS_LINES = 30
+MAX_AGENTS_BYTES = 1600
+MAX_SKILL_BYTES = 6600
 
 
 def strip_code_spans_and_fences(markdown: str) -> str:
@@ -87,15 +89,28 @@ def check_skill_frontmatter(root: Path, errors: list[str]) -> None:
 def check_agents_router_and_coverage(root: Path, errors: list[str]) -> None:
     agents_path = root / "rules" / "AGENTS.md"
     if agents_path.is_file():
-        line_count = len(agents_path.read_text(encoding="utf-8").splitlines())
+        agents_text = agents_path.read_text(encoding="utf-8")
+        line_count = len(agents_text.splitlines())
+        byte_count = len(agents_text.encode("utf-8"))
         if line_count > MAX_AGENTS_LINES:
             errors.append(
                 f"rules/AGENTS.md exceeds {MAX_AGENTS_LINES} lines (found {line_count})"
             )
+        if byte_count > MAX_AGENTS_BYTES:
+            errors.append(
+                f"rules/AGENTS.md exceeds {MAX_AGENTS_BYTES} bytes token budget (found {byte_count})"
+            )
+
+    skill_path = root / "skills" / "craftkit" / "SKILL.md"
+    skill_text = skill_path.read_text(encoding="utf-8")
+    skill_bytes = len(skill_text.encode("utf-8"))
+    if skill_bytes > MAX_SKILL_BYTES:
+        errors.append(
+            f"skills/craftkit/SKILL.md exceeds {MAX_SKILL_BYTES} bytes token budget (found {skill_bytes})"
+        )
 
     ref_dir = root / "skills" / "craftkit" / "references"
     refs = sorted(p.name for p in ref_dir.glob("*.md"))
-    skill_text = (root / "skills" / "craftkit" / "SKILL.md").read_text(encoding="utf-8")
     readme_text = (root / "README.md").read_text(encoding="utf-8")
 
     for ref_name in refs:

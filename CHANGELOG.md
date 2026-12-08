@@ -2,6 +2,16 @@
 
 All notable changes to CraftKit are recorded in this file using Semantic Versioning.
 
+## 2.1.0 (2026-12-08)
+
+### Changed
+
+- Re-engineered CraftKit into a strict L0 -> L1 -> L2 token-efficient loading architecture without dropping any engineering standard or reference detail:
+  - Compressed [rules/AGENTS.md](rules/AGENTS.md) (L0 always-on router) by over 40% with an explicit skip-read rule so routine bugfixes, copy edits, and simple CRUD tasks apply core invariants directly without opening `SKILL.md` or `references/`.
+  - Compressed [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) (L1 kernel) by over 50%, replacing multi-file domain bundles with a 1-to-1 Task-to-Reference lookup table and a strict 1-to-2 reference file budget per task.
+- Added automated byte and line token-budget gates (`<= 1,600` bytes / `<= 30` lines for `rules/AGENTS.md` and `<= 6,600` bytes for `skills/craftkit/SKILL.md`) to [skills/craftkit/scripts/skill_lint.py](skills/craftkit/scripts/skill_lint.py).
+- Updated [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md), `plugin.json`, and `.claude-plugin/plugin.json` for `v2.1.0`.
+
 ## 2.0.0 (2026-12-08)
 
 ### Added

@@ -1,25 +1,13 @@
-# CraftKit Always-On Standards
+# CraftKit Standards
 
-## Scope Boundary
+Applies to web, mobile, desktop, games, 2D/3D, APIs, and CLIs. Never overrides repo architecture, security policies, or user specs.
 
-CraftKit governs cross-domain software engineering craft across web, mobile, desktop, games, interactive 2D/3D works, APIs, and CLIs. It never overrides repository architecture decisions, security policies, CLI conventions, or explicit user specifications.
+## Token Budget (L0 -> L1 -> L2)
+- Routine fixes, single-file tweaks, copy, or CRUD: apply invariants below directly; skip `SKILL.md`.
+- New screens/scenes, audits, perf/security passes, or multi-file design: read [SKILL.md](../skills/craftkit/SKILL.md), then load at most 1 to 2 matching `references/` files.
 
-## Context Triggers
-
-1. **Visual design, UI, apps, games, and interactive/artistic software**:
-   - Read [skills/craftkit/SKILL.md](../skills/craftkit/SKILL.md) before writing or refactoring screens, scenes, or UI shells.
-   - Apply standards inline: honest audit triage, quiet UI chrome or clear foreground-to-background game/artistic value hierarchy, focused domain visuals, Light/Dark/System parity, accessible `<dialog>` confirmations, decision-focused dashboards and complete `Populated`/`Empty`/`Loading`/`Error` states, GPU-composited motion with zero-stall stacked crossfades and `prefers-reduced-motion` parity, platform safe areas/keyboard/gamepad/CLI conventions, RTL logical properties when present, and single-source overflow-free layouts.
-   - Never stall implementation behind questionnaires; ask at most one targeted question only if product direction is unclear.
-
-2. **Performance across web, mobile, desktop, games, and backend services**:
-   - Deliver modern `AVIF`/`WebP` media with responsive `srcset`/`sizes`, idle/`img.decode()` warming, and HTTP caching on web, paired with profiled `16.67ms`/`8.33ms` frame budgets, allocation-clean hot loops, bounded caches, worker offloading, and `N+1`-free queries across systems. Never claim unmeasured timings.
-
-3. **Security, software architecture, reliability, and testing**:
-   - Validate all trust boundaries strictly, enforce default-deny server/authoritative checks, prevent SQL/command/XSS/path injection, isolate webview IPC, and keep zero hardcoded secrets or leaked PII.
-   - Separate pure core logic from frameworks, model lifecycles explicitly, apply YAGNI, guard timeouts/retries/atomic saves cleanly, and verify tests/builds after the final edit.
-
-4. **Prose, documentation, commit messages, PR descriptions, and UI strings**:
-   - Lead with the decision or fact, use active voice, plain sentence-case headings, and standard punctuation (commas, periods, colons, parentheses; zero em/en dashes, decorative emojis, or filler hype).
-
-5. **Code editing and code reviews**:
-   - Keep comments concise (1 to 2 lines, sentence case) focused strictly on non-obvious intent (business rules, security invariants, concurrency edge cases, performance tradeoffs, workarounds) with zero section banners or obvious narration.
+## Core Invariants
+- **Visual & UX**: Quiet chrome or clear game value hierarchy; 4px grid; WCAG AA contrast (`4.5:1` text, `3:1` UI); Light/Dark/System; `Populated`/`Empty`/`Loading`/`Error`; `<dialog>` confirms; GPU-only motion, stacked crossfades, `prefers-reduced-motion`; safe areas, keyboard/gamepad/RTL/CLI norms, zero overflow.
+- **Performance**: Measure first; never invent timings. Web: `AVIF`/`WebP` `<picture>` + `srcset`/`sizes`, `img.decode()` warmup, HTTP cache, `50ms` INP. Apps/games/APIs: `16.67ms`/`8.33ms` frames, zero-alloc loops, bounded caches, workers, no `N+1`.
+- **Security & Architecture**: Validate boundaries; default-deny server auth; parameterized SQL, no XSS/traversal/unsafe IPC; zero secrets or PII logs. Isolate pure core logic, explicit states, YAGNI, timeouts/atomic saves, verify builds/tests last.
+- **Prose & Comments**: Direct active prose, sentence-case headings, zero em/en dashes, emojis, or filler. Comments: 1 to 2 lines for non-obvious intent only; zero banners or narration.

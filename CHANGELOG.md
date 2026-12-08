@@ -2,6 +2,17 @@
 
 All notable changes to CraftKit are recorded in this file using Semantic Versioning.
 
+## 1.4.0 (2026-12-08)
+
+### Added
+
+- Added [skills/craftkit/references/performance-optimization.md](skills/craftkit/references/performance-optimization.md) covering `AVIF`/`WebP` `<picture>` negotiation, responsive `srcset`/`sizes` generation, simultaneous stacked media crossfades, `saveData`-aware idle and hover `img.decode()` warming, `fetchpriority` discipline, selective `content-visibility: auto` containment, `50ms` INP task yielding, HTTP cache headers, and Brotli/Gzip compression.
+
+### Changed
+
+- Updated [skills/craftkit/references/motion-and-animation.md](skills/craftkit/references/motion-and-animation.md) to replace sequential `out-in` media swaps with simultaneous stacked crossfades (`z-index: 2` over `z-index: 1`) and decouple ambient CSS animations (`type="transition"`) from `<Transition>` wrappers.
+- Updated [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md), [skills/craftkit/references/responsive-and-cwv.md](skills/craftkit/references/responsive-and-cwv.md), [rules/AGENTS.md](rules/AGENTS.md), [README.md](README.md), `plugin.json`, and `.claude-plugin/plugin.json` for `v1.4.0`.
+
 ## 1.3.0 (2026-12-08)
 
 ### Added

@@ -45,6 +45,8 @@ Plan explicit layout behavior across three tiers:
 - Virtualize long tables or logs exceeding ~200 rows instead of mounting thousands of DOM nodes synchronously.
 - Use CSS transitions for hover and drawer states instead of JavaScript `requestAnimationFrame` loops for basic UI state.
 
+For modern image formats (`AVIF`/`WebP`), responsive `srcset` sizing, simultaneous zero-stall media crossfades, idle `img.decode()` warming, HTTP cache headers, and INP `50ms` task budgeting, see [performance-optimization.md](performance-optimization.md).
+
 ### Reporting Integrity
 
 Never invent or guess Lighthouse scores (`99/100`), LCP millisecond timings, or bundle size numbers. Report only real measurements obtained from running actual build, browser DevTools, or CLI tools.

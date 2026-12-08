@@ -81,15 +81,18 @@ Read [references/accessibility-wcag.md](references/accessibility-wcag.md) for se
 
 ## Pillar 4: Fluid Responsive Layouts & Performance
 
-Read [references/responsive-and-cwv.md](references/responsive-and-cwv.md) for multi-breakpoint layout rules and Core Web Vitals engineering checks.
+Read [references/responsive-and-cwv.md](references/responsive-and-cwv.md) for multi-breakpoint layout rules and Core Web Vitals checks, and [references/performance-optimization.md](references/performance-optimization.md) for modern media delivery, zero-stall crossfades, HTTP caching, and main-thread responsiveness.
 
 - **Real breakpoint adaptation**: Design dedicated layouts for phone (`< 640px`), tablet/compact (`640px` to `1024px`), and desktop (`> 1024px`). Convert multi-column grids, sidebars, and wide tables gracefully (drawers, cards, or scrolled containers with sticky headers) with **zero horizontal page overflow**. Keep top/side/bottom shell clearance in one shared `<main>` wrapper so cards retain `>= 20px` clearance below compact sticky headers (never strip top padding with `md:pt-0` inside child views) and clear fixed mobile bottom bars.
 - **Media overlay badge zoning**: Keep corner tags and status pills clear of fallback banner headlines and dates (`pt-14` inset or in-flow placement) so badges never collide with text.
 - **Touch targets and legibility**: Interactive controls need `>= 44x44px` hit areas on touch viewports. Keep body copy legible and avoid labels smaller than `11px`. Use `dvh` or `min-h-screen` safely without clipping off-screen content on mobile browsers.
-- **Core Web Vitals discipline**:
-  - Set explicit `width` and `height` (or `aspect-ratio`) on images, videos, and async slots to prevent layout shift (CLS).
-  - Mark primary hero media with `fetchpriority="high"` and omit `loading="lazy"` on above-the-fold LCP images.
-  - Keep third-party scripts out of blocking `<head>` tags and avoid claiming unmeasured Lighthouse scores.
+- **Image delivery & zero-stall transitions**:
+  - Serve `AVIF` and `WebP` variants inside `<picture>` alongside original assets, pairing responsive `srcset` widths with explicit `sizes` and `width`/`height` dimension locks.
+  - Mark only primary above-the-fold LCP media with `fetchpriority="high"` and eager loading; use `decoding="async"` on rendered images and `loading="lazy"` on below-the-fold media.
+  - Eliminate sequential `out-in` image swap flicker with simultaneous stacked crossfades (`z-index: 2` entering over `z-index: 1` leaving) backed by idle/`focus`/`mouseenter` `img.decode()` warming (honoring `navigator.connection?.saveData`).
+- **HTTP caching, containment & INP discipline**:
+  - Serve hashed bundles with `public, max-age=31536000, immutable`, static media with `public, max-age=604800, stale-while-revalidate=86400`, avoid `no-store` on non-sensitive public HTML, and enable Brotli/Gzip compression.
+  - Keep synchronous interaction handlers under `50ms` (yielding longer client batches with `scheduler.yield()`), split heavy optional widgets with dynamic `import()`, apply `content-visibility: auto` only to genuinely heavy offscreen DOM blocks with `contain-intrinsic-size`, and never invent unmeasured timing scores.
 
 ---
 
@@ -108,5 +111,5 @@ Read [references/writing-and-copy.md](references/writing-and-copy.md) and [refer
 When working in a runnable project:
 1. Run the project build, typecheck, or test suite after final UI edits.
 2. Audit custom foreground/background color pairs with [scripts/contrast_audit.py](scripts/contrast_audit.py).
-3. Verify phone (`375px` to `390px`), tablet (`768px` to `820px`), and desktop (`1440px`) layouts for `>= 20px` header clearance and zero horizontal overflow, test keyboard navigation and confirmation dialogs on consequential actions, verify Light/Dark modes if present, verify RTL logical properties and `<bdi>` isolation when `dir="rtl"` is used, verify `prefers-reduced-motion: reduce` leaves zero elements stuck at `opacity: 0`, wait for images and intro transitions to settle before taking QA screenshots, check browser console output for runtime errors, and confirm with a quick product substitution check that headlines and visuals feel tailored to this product rather than an interchangeable template.
+3. Verify phone (`375px` to `390px`), tablet (`768px` to `820px`), and desktop (`1440px`) layouts for `>= 20px` header clearance and zero horizontal overflow, verify rendered images negotiate `AVIF`/`WebP` (`currentSrc`) cleanly with zero-stall swaps and appropriate `Cache-Control` headers, test keyboard navigation and confirmation dialogs on consequential actions, verify Light/Dark modes if present, verify RTL logical properties and `<bdi>` isolation when `dir="rtl"` is used, verify `prefers-reduced-motion: reduce` leaves zero elements stuck at `opacity: 0`, wait for images and intro transitions to settle before taking QA screenshots, check browser console output for runtime errors, and confirm with a quick product substitution check that headlines and visuals feel tailored to this product rather than an interchangeable template.
 4. Report only observed commands, counts, and verified behavior concisely.

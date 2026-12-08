@@ -1,13 +1,13 @@
 # CraftKit
 
-CraftKit is a multi-platform AI agent skill and plugin (`v1.3.0`) covering frontend UI engineering, structured visual audits, art direction, right-to-left (`rtl`) localization, purposeful motion, WCAG 2.2 AA accessibility, fluid responsive layouts, Core Web Vitals performance, direct technical writing, UI micro-copy, and intent-only code comments.
+CraftKit is a multi-platform AI agent skill and plugin (`v1.4.0`) covering frontend UI engineering, structured visual audits, art direction, right-to-left (`rtl`) localization, purposeful motion, web performance and media optimization, WCAG 2.2 AA accessibility, fluid responsive layouts, direct technical writing, UI micro-copy, and intent-only code comments.
 
 ## What is included
 
 - **Visual architecture, audits & art direction**: 4px spacing grids, WCAG-verified light/dark neutral palettes (`Cool Slate`, `Warm Stone`, `Deep Ink`), restrained typography and chart hierarchy, 8-layer polish audits, product-authentic hero visuals, and compositor-only animations.
 - **Interactive resilience and product patterns**: Four required data states (`Populated`, `Empty`, `Loading`, `Error`), zero dead controls, Light/Dark/System theme parity, `<dialog>` confirmation guardrails, decision-focused executive dashboards, multi-portal privacy boundaries, multi-format exports/imports, metered unit-cost calculators, and curated knowledge hubs.
 - **Accessibility, RTL & verified contrast**: Semantic HTML defaults, keyboard and focus contracts, WCAG 2.2.2 Pause/Play carousel controls, RTL logical properties and bidirectional text isolation, and a zero-dependency Python hex contrast auditor.
-- **Fluid responsive layouts and Core Web Vitals**: Phone, tablet, and desktop breakpoint adaptation, single-source `<main>` shell clearance (`>= 20px` below compact sticky headers), `>= 44x44px` touch targets, explicit media dimensions for zero CLS, and `fetchpriority="high"` LCP discipline.
+- **Fluid responsive layouts, web performance, and zero-stall media**: Phone, tablet, and desktop breakpoint adaptation, single-source `<main>` shell clearance (`>= 20px` below compact sticky headers), `>= 44x44px` touch targets, `AVIF`/`WebP` `<picture>` negotiation with responsive `srcset`/`sizes`, simultaneous stacked media crossfades backed by idle `img.decode()` warming, HTTP cache headers with Brotli/Gzip compression, and `50ms` INP task budgeting.
 - **Writing and code comment hygiene**: Conclusion-first active prose, verb-object UI micro-copy, generic filler removal, zero decorative emojis or em/en dashes, and concise comments explaining non-obvious business invariants, security checks, or edge cases.
 
 ## Reference modules
@@ -24,6 +24,7 @@ Consult [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) first, then open on
 | [accessibility-wcag.md](skills/craftkit/references/accessibility-wcag.md) | WCAG 2.2 AA contrast thresholds, native semantics, keyboard contracts, focus management, document landmarks | Reviewing contrast, dialogs, drawers, tabs, forms, or heading hierarchy |
 | [rtl-and-i18n.md](skills/craftkit/references/rtl-and-i18n.md) | Logical CSS properties, selective icon mirroring, `<bdi>` isolation, consistent numeral systems, Arabic/Hebrew/Persian typography | Building or auditing right-to-left (`rtl`) or mixed bidirectional scripts |
 | [responsive-and-cwv.md](skills/craftkit/references/responsive-and-cwv.md) | Compact/medium/wide layout adaptation, shared shell clearance, touch sizing, media aspect locking, LCP/CLS/INP checks | Building multi-breakpoint layouts or diagnosing reflow and layout shift |
+| [performance-optimization.md](skills/craftkit/references/performance-optimization.md) | `AVIF`/`WebP` `<picture>` delivery, responsive `srcset`, simultaneous stacked crossfades, idle `img.decode()` warming, `content-visibility`, HTTP cache headers | Optimizing slow image swaps, large asset payloads, INP lag, or asset caching |
 | [writing-and-copy.md](skills/craftkit/references/writing-and-copy.md) | Direct prose rules, sentence-case headings, UI button/state/error micro-copy, generic filler removal | Drafting or editing documentation, PRs, commit messages, or interface strings |
 | [code-comments.md](skills/craftkit/references/code-comments.md) | Signal-only commenting rules, patterns to remove vs keep, refactoring examples | Reviewing or cleaning source code comments across modules |
 
@@ -52,6 +53,7 @@ craftkit/
 │       │   ├── code-comments.md           # Signal-only comment rules
 │       │   ├── design-tokens.md           # Spacing, color ramps, type, radii, motion tokens
 │       │   ├── motion-and-animation.md    # Motion tiers, media swaps, dialogs, reduced motion
+│       │   ├── performance-optimization.md # AVIF/WebP media, pre-decode, caching, INP
 │       │   ├── product-patterns.md        # Dashboards, portals, confirmations, exports
 │       │   ├── responsive-and-cwv.md      # Breakpoints, clearance, touch targets, CWV
 │       │   ├── rtl-and-i18n.md            # RTL mirroring, bidi isolation, script typography

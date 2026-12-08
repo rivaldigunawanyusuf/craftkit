@@ -1,39 +1,44 @@
 # CraftKit
 
-CraftKit is a multi-platform AI agent skill and plugin (`v1.4.0`) covering frontend UI engineering, structured visual audits, art direction, right-to-left (`rtl`) localization, purposeful motion, web performance and media optimization, WCAG 2.2 AA accessibility, fluid responsive layouts, direct technical writing, UI micro-copy, and intent-only code comments.
+CraftKit is a multi-platform AI agent skill and plugin (`v2.0.0`) defining universal software engineering standards for both functional reliability and artistic polish across **websites, web apps, mobile apps, desktop applications, games, interactive 2D/3D experiences, backend services, and CLI tools**.
 
 ## What is included
 
-- **Visual architecture, audits & art direction**: 4px spacing grids, WCAG-verified light/dark neutral palettes (`Cool Slate`, `Warm Stone`, `Deep Ink`), restrained typography and chart hierarchy, 8-layer polish audits, product-authentic hero visuals, and compositor-only animations.
-- **Interactive resilience and product patterns**: Four required data states (`Populated`, `Empty`, `Loading`, `Error`), zero dead controls, Light/Dark/System theme parity, `<dialog>` confirmation guardrails, decision-focused executive dashboards, multi-portal privacy boundaries, multi-format exports/imports, metered unit-cost calculators, and curated knowledge hubs.
-- **Accessibility, RTL & verified contrast**: Semantic HTML defaults, keyboard and focus contracts, WCAG 2.2.2 Pause/Play carousel controls, RTL logical properties and bidirectional text isolation, and a zero-dependency Python hex contrast auditor.
-- **Fluid responsive layouts, web performance, and zero-stall media**: Phone, tablet, and desktop breakpoint adaptation, single-source `<main>` shell clearance (`>= 20px` below compact sticky headers), `>= 44x44px` touch targets, `AVIF`/`WebP` `<picture>` negotiation with responsive `srcset`/`sizes`, simultaneous stacked media crossfades backed by idle `img.decode()` warming, HTTP cache headers with Brotli/Gzip compression, and `50ms` INP task budgeting.
-- **Writing and code comment hygiene**: Conclusion-first active prose, verb-object UI micro-copy, generic filler removal, zero decorative emojis or em/en dashes, and concise comments explaining non-obvious business invariants, security checks, or edge cases.
+- **Visual architecture, art direction & motion**: 4px spacing grids, WCAG-verified light/dark neutral palettes (`Cool Slate`, `Warm Stone`, `Deep Ink`), quiet chrome and clear game/scene value hierarchy, 8-layer polish audits, authentic media framing, and compositor-only animations with zero-stall stacked crossfades.
+- **Cross-platform ergonomics & accessibility**: Mobile safe areas/thumb zones/offline states, desktop HiDPI/command palettes/undo stacks, game feel (fixed-timestep decoupling, input buffering, diegetic HUDs, controller/remapping, clean audio headroom, photosensitivity toggles), CLI stream conventions, native WCAG 2.2 AA semantics, RTL logical properties, and single-source multi-breakpoint shell clearance.
+- **Web, app, and systems performance**: Modern `AVIF`/`WebP` `<picture>` negotiation with `srcset`/`sizes`, `saveData`-aware `img.decode()` warming, HTTP `Cache-Control` and Brotli/Gzip compression, `16.67ms`/`8.33ms` frame budgets, allocation-free hot loops, GPU texture compression/LOD/batching, bounded caches, worker offloading, and `N+1`-free data queries.
+- **Application security & privacy by design**: Strict boundary validation, parameterized queries, XSS/path-traversal/zip-slip defense, default-deny server authorization, secure cookies/Keychain tokens, server-authoritative game state, isolated WebView IPC bridges, zero hardcoded secrets, lockfile hygiene, and PII log redaction.
+- **Software architecture, reliability & testing**: Pure domain logic separated from delivery frameworks, explicit state machines, pragmatic YAGNI, versioned idempotent contracts, bounded timeouts/retries with jitter, atomic crash-safe file writes, full `Populated`/`Empty`/`Loading`/`Error` recovery states, deterministic tests, and honest verification.
+- **Technical prose, micro-copy & code comments**: Conclusion-first active writing, specific verb-object labels without filler hype or em/en dashes, and concise intent-only source comments.
 
 ## Reference modules
 
-Consult [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) first, then open only the reference file matching the active task:
+Consult [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) first, then open only the reference manuals matching the active platform or engineering task:
 
 | Reference | Scope | When to read |
 | :--- | :--- | :--- |
 | [design-tokens.md](skills/craftkit/references/design-tokens.md) | 4px spacing scale, `Cool Slate`/`Warm Stone`/`Deep Ink` ramps, nav density, typeface pairings, nested radii, duration tokens | Setting or auditing visual tokens and shell density |
 | [visual-audit.md](skills/craftkit/references/visual-audit.md) | 3-tier audit triage, 8-layer polish sequence, chart & stat-card hierarchy, product substitution check | Reviewing existing UI or polishing generic templates |
 | [visual-media.md](skills/craftkit/references/visual-media.md) | Scene vs split heroes, coded product previews, consent-gated generation prompts, surface blending, lightweight canvas effects | Planning hero scenes, empty states, or custom artwork |
-| [motion-and-animation.md](skills/craftkit/references/motion-and-animation.md) | Public vs admin pacing tiers, compositor properties, image/carousel transitions, scroll reveals, `@starting-style` dialogs, reduced motion | Designing or auditing page, panel, media, dialog, toast, or scroll animations |
+| [motion-and-animation.md](skills/craftkit/references/motion-and-animation.md) | Public vs admin pacing tiers, compositor properties, stacked media crossfades, Pause/Play carousels, scroll reveals, `@starting-style` dialogs, reduced motion | Designing or auditing page, panel, media, dialog, toast, or scroll motion |
+| [cross-platform-and-games.md](skills/craftkit/references/cross-platform-and-games.md) | Mobile safe areas/thumb zones/haptics, desktop HiDPI/shortcuts/undo, game feel/value hierarchy/input parity/audio/safety, CLI stream/exit rules | Building mobile, desktop, games, interactive 2D/3D, or CLI tools |
 | [product-patterns.md](skills/craftkit/references/product-patterns.md) | Executive KPIs, portal separation, confirmation dialogs, `.xlsx`/`.pdf`/`.csv` exports, living glossaries, calculators, theme parity | Building multi-role web apps, admin tools, or customer/member portals |
 | [accessibility-wcag.md](skills/craftkit/references/accessibility-wcag.md) | WCAG 2.2 AA contrast thresholds, native semantics, keyboard contracts, focus management, document landmarks | Reviewing contrast, dialogs, drawers, tabs, forms, or heading hierarchy |
 | [rtl-and-i18n.md](skills/craftkit/references/rtl-and-i18n.md) | Logical CSS properties, selective icon mirroring, `<bdi>` isolation, consistent numeral systems, Arabic/Hebrew/Persian typography | Building or auditing right-to-left (`rtl`) or mixed bidirectional scripts |
 | [responsive-and-cwv.md](skills/craftkit/references/responsive-and-cwv.md) | Compact/medium/wide layout adaptation, shared shell clearance, touch sizing, media aspect locking, LCP/CLS/INP checks | Building multi-breakpoint layouts or diagnosing reflow and layout shift |
-| [performance-optimization.md](skills/craftkit/references/performance-optimization.md) | `AVIF`/`WebP` `<picture>` delivery, responsive `srcset`, simultaneous stacked crossfades, idle `img.decode()` warming, `content-visibility`, HTTP cache headers | Optimizing slow image swaps, large asset payloads, INP lag, or asset caching |
+| [performance-optimization.md](skills/craftkit/references/performance-optimization.md) | `AVIF`/`WebP` `<picture>` delivery, responsive `srcset`, simultaneous stacked crossfades, idle `img.decode()` warming, `content-visibility`, HTTP cache headers | Optimizing slow web image swaps, asset payloads, INP lag, or caching |
+| [systems-performance.md](skills/craftkit/references/systems-performance.md) | Profiling discipline, `60`/`120fps` frame budgets, allocation-clean loops, batching/LOD/GPU textures, streaming, concurrency, `N+1` query elimination, battery care | Tuning runtime speed, frame pacing, RAM, startup, or backend queries |
+| [security-and-privacy.md](skills/craftkit/references/security-and-privacy.md) | Boundary validation, SQL/command/XSS/traversal defense, default-deny auth, server authority, WebView IPC isolation, secret hygiene, PII redaction | Designing auth, APIs, IPC bridges, file handlers, uploads, or multiplayer checks |
+| [software-architecture.md](skills/craftkit/references/software-architecture.md) | Domain-core isolation, explicit state machines, YAGNI simplification, structured errors, versioned schemas, idempotency, atomic migrations | Designing new modules/services or refactoring coupled codebases |
+| [reliability-and-testing.md](skills/craftkit/references/reliability-and-testing.md) | Timeouts, jittered retries, atomic temp+rename persistence, crash recovery, testing pyramid, seeded game replay verification, structured logs | Adding fault tolerance, saves/drafts, tests, observability, or QA gates |
 | [writing-and-copy.md](skills/craftkit/references/writing-and-copy.md) | Direct prose rules, sentence-case headings, UI button/state/error micro-copy, generic filler removal | Drafting or editing documentation, PRs, commit messages, or interface strings |
 | [code-comments.md](skills/craftkit/references/code-comments.md) | Signal-only commenting rules, patterns to remove vs keep, refactoring examples | Reviewing or cleaning source code comments across modules |
 
 ## How CraftKit works
 
-1. **Always-on router**: [rules/AGENTS.md](rules/AGENTS.md) activates standards only within their domain boundaries (UI craft, technical prose, or code comments) and never overrides repository architecture, security policy, CLI conventions, or backend specs.
-2. **Progressive disclosure**: [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) holds the core workflow and reads repository `DESIGN.md` tokens first before loading individual manuals from `skills/craftkit/references/`.
-3. **5-line Product Design Brief**: For greenfield UI without an existing spec, define Purpose, Character, Domain context & palette, Focus moment, and Signature detail inline without stalling behind user questionnaires.
-4. **Pre-delivery QA**: Before closing a task, run project build/typecheck commands, audit custom color pairs via `contrast_audit.py`, check phone (`375px` to `390px`), tablet (`768px` to `820px`), and desktop (`1440px`) viewports for zero overflow, test dialogs, Light/Dark parity, RTL isolation if applicable, `prefers-reduced-motion: reduce`, and product distinctiveness.
+1. **Always-on router**: [rules/AGENTS.md](rules/AGENTS.md) activates domain-appropriate craft standards inline across visuals/UI/apps/games, web/systems performance, security/architecture/reliability, prose, and code comments without overriding repo architecture or security policies.
+2. **Progressive disclosure**: [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) provides the 7 engineering pillars, domain routing table, and 5-line Design/Creative Brief workflow, loading deeper reference files strictly on demand.
+3. **Pre-delivery QA**: Before wrapping up, agents verify builds/tests, security hygiene, real measured performance/frame/cache checks, hex contrast via `contrast_audit.py`, multi-viewport/platform ergonomics, reduced-motion safety, and honest reporting.
 
 ## Repository structure
 
@@ -47,22 +52,27 @@ craftkit/
 │   └── AGENTS.md                          # Always-on rule router
 ├── skills/
 │   └── craftkit/
-│       ├── SKILL.md                       # Primary skill specification
+│       ├── SKILL.md                       # Primary skill specification (7 pillars)
 │       ├── references/
 │       │   ├── accessibility-wcag.md      # WCAG 2.2 AA & keyboard contracts
 │       │   ├── code-comments.md           # Signal-only comment rules
+│       │   ├── cross-platform-and-games.md # Mobile, desktop, game feel, audio & CLI craft
 │       │   ├── design-tokens.md           # Spacing, color ramps, type, radii, motion tokens
 │       │   ├── motion-and-animation.md    # Motion tiers, media swaps, dialogs, reduced motion
 │       │   ├── performance-optimization.md # AVIF/WebP media, pre-decode, caching, INP
 │       │   ├── product-patterns.md        # Dashboards, portals, confirmations, exports
+│       │   ├── reliability-and-testing.md # Fault tolerance, atomic saves, test strategy
 │       │   ├── responsive-and-cwv.md      # Breakpoints, clearance, touch targets, CWV
 │       │   ├── rtl-and-i18n.md            # RTL mirroring, bidi isolation, script typography
+│       │   ├── security-and-privacy.md    # Trust boundaries, auth, IPC isolation, secrets
+│       │   ├── software-architecture.md   # Boundaries, state machines, YAGNI, schemas
+│       │   ├── systems-performance.md     # Frame budgets, GC, batching, concurrency, queries
 │       │   ├── visual-audit.md            # 3-tier audit triage, 8-layer polish, chart hierarchy
 │       │   ├── visual-media.md            # Art direction, prompt structure, blending, canvas
 │       │   └── writing-and-copy.md        # Prose & UI micro-copy craft
 │       └── scripts/
 │           ├── contrast_audit.py          # WCAG 2.x hex contrast checker
-│           └── skill_lint.py              # Manifest, link, and hygiene linter
+│           └── skill_lint.py              # Manifest, coverage, link & hygiene linter
 ├── CHANGELOG.md                           # Version history and release notes
 ├── CONTRIBUTING.md                        # Authoring and verification guidelines
 ├── LICENSE
@@ -112,7 +122,7 @@ Exit codes: `0` when every pair passes, `1` when any pair fails, and `2` on inva
 
 ### Repository linter
 
-Validate JSON manifests, version parity between `plugin.json` and `.claude-plugin/plugin.json`, `SKILL.md` frontmatter, internal markdown links across root and skill files, local machine paths, and punctuation rules:
+Validate JSON manifests, version parity between `plugin.json` and `.claude-plugin/plugin.json`, `SKILL.md` frontmatter, reference module coverage in `SKILL.md` and `README.md`, `AGENTS.md` size limits, internal markdown links across root and skill files, local machine paths, and punctuation/emoji rules:
 
 ```bash
 python3 skills/craftkit/scripts/skill_lint.py

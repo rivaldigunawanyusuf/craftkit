@@ -1,7 +1,7 @@
 {
   "name": "craftkit",
-  "version": "1.4.0",
-  "description": "Engineering craft standards for UI design, structured audits, art direction, RTL localization, purposeful motion, web performance, product patterns, WCAG AA accessibility, responsive layouts, Core Web Vitals, technical writing, and signal-only code comments.",
+  "version": "2.0.0",
+  "description": "Universal software engineering craft standards for functional and artistic software across web, mobile, desktop, games, interactive 2D/3D, APIs, and CLIs: visual craft, motion, performance, security, architecture, reliability, accessibility, writing, and comments.",
   "author": {
     "name": "Rivaldi Gunawan Yusuf",
     "url": "https://github.com/rivaldigunawanyusuf"
@@ -10,12 +10,25 @@
   "repository": "https://github.com/rivaldigunawanyusuf/craftkit",
   "license": "MIT",
   "keywords": [
+    "software-engineering",
+    "craftsmanship",
     "ui-engineering",
     "design-system",
     "design-audit",
     "data-visualization",
     "motion",
     "animation",
+    "game-dev",
+    "creative-coding",
+    "desktop-apps",
+    "mobile-apps",
+    "web-performance",
+    "systems-performance",
+    "image-optimization",
+    "security",
+    "software-architecture",
+    "reliability",
+    "testing",
     "rtl",
     "i18n",
     "product-patterns",
@@ -24,8 +37,6 @@
     "wcag",
     "responsive-design",
     "core-web-vitals",
-    "web-performance",
-    "image-optimization",
     "technical-writing",
     "code-quality"
   ]

@@ -1,9 +1,9 @@
 {
   "name": "craftkit",
   "displayName": "CraftKit",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "logo": "assets/logo.svg",
-  "description": "Engineering craft standards for UI design, structured audits, art direction, RTL localization, purposeful motion, web performance, product patterns, WCAG AA accessibility, responsive layouts, Core Web Vitals, technical writing, and signal-only code comments.",
+  "description": "Universal software engineering craft standards for functional and artistic software across web, mobile, desktop, games, interactive 2D/3D, APIs, and CLIs: visual craft, motion, performance, security, architecture, reliability, accessibility, writing, and comments.",
   "author": {
     "name": "Rivaldi Gunawan Yusuf",
     "url": "https://github.com/rivaldigunawanyusuf"

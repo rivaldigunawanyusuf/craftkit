@@ -2,6 +2,24 @@
 
 All notable changes to CraftKit are recorded in this file using Semantic Versioning.
 
+## 2.0.0 (2026-12-08)
+
+### Added
+
+- Expanded CraftKit from web UI craft to a universal software engineering craftsmanship suite covering websites, web apps, mobile apps, desktop applications, games, interactive 2D/3D creative works, backend services, and CLI tools.
+- Added [skills/craftkit/references/cross-platform-and-games.md](skills/craftkit/references/cross-platform-and-games.md) covering mobile safe areas, thumb zones, haptics, desktop HiDPI/command palettes/undo stacks, game feel (fixed-timestep decoupling, value/silhouette clarity, diegetic HUDs, controller/input remapping, audio mixing, photosensitivity toggles), and CLI stream/exit conventions.
+- Added [skills/craftkit/references/systems-performance.md](skills/craftkit/references/systems-performance.md) covering profiling discipline, `60`/`120fps` frame budgets, allocation-free hot loops, GPU texture compression and batching, bounded caches, file/level streaming, worker offloading, `N+1` query avoidance, and battery stewardship.
+- Added [skills/craftkit/references/security-and-privacy.md](skills/craftkit/references/security-and-privacy.md) covering strict trust-boundary validation, parameterized SQL and injection prevention, default-deny authorization, server-authoritative game state, isolated WebView IPC bridges, secret management, dependency lockfiles, and PII log redaction.
+- Added [skills/craftkit/references/software-architecture.md](skills/craftkit/references/software-architecture.md) covering pure domain-core separation, explicit finite state modeling, pragmatic YAGNI, structured error handling, and versioned idempotent schema migrations.
+- Added [skills/craftkit/references/reliability-and-testing.md](skills/craftkit/references/reliability-and-testing.md) covering bounded timeouts, jittered retries, atomic temp-and-rename persistence, autosave/undo recovery, top-level error boundaries, testing strategy across UI/backend/games, and safe structured observability.
+
+### Changed
+
+- Reorganized [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) around 7 cross-domain pillars and a Domain & Reference Routing table linking all 16 reference modules.
+- Updated [rules/AGENTS.md](rules/AGENTS.md) with 5 compact cross-domain always-on triggers.
+- Enhanced [skills/craftkit/scripts/skill_lint.py](skills/craftkit/scripts/skill_lint.py) to enforce reference-module coverage in `SKILL.md` and `README.md`, `rules/AGENTS.md` line limits, zero spaced `--`, and zero decorative emojis in markdown prose.
+- Updated [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md), `plugin.json`, and `.claude-plugin/plugin.json` for `v2.0.0`.
+
 ## 1.4.0 (2026-12-08)
 
 ### Added

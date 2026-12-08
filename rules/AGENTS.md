@@ -2,21 +2,24 @@
 
 ## Scope Boundary
 
-CraftKit governs UI engineering craft, accessibility, responsive layout behavior, technical prose, UI micro-copy, and code comment hygiene. It never overrides repository architecture, security policies, CLI workflows, or backend specifications.
+CraftKit governs cross-domain software engineering craft across web, mobile, desktop, games, interactive 2D/3D works, APIs, and CLIs. It never overrides repository architecture decisions, security policies, CLI conventions, or explicit user specifications.
 
 ## Context Triggers
 
-1. **UI, component, styling, and layout work**:
-   - Read [skills/craftkit/SKILL.md](../skills/craftkit/SKILL.md) before writing or refactoring screens.
-   - Apply all standards inline while building: honest 3-tier audit triage, quiet chrome with focused domain visuals and clean chart hierarchy, Light/Dark/System theme parity, confirmation dialogs before consequential actions, decision-focused dashboards and tabbed workspaces, multi-format exports where appropriate, purposeful GPU-composited motion with zero-stall stacked image crossfades, idle/intent pre-decoding, modern AVIF/WebP delivery, HTTP asset caching, and reduced-motion parity, logical properties for RTL layouts when present, and single-source shell clearance across mobile, tablet, and desktop. Respect existing `DESIGN.md` or design-system tokens in the repository first.
-   - Never stall normal implementation with mode questionnaires. Ask at most one targeted question only if greenfield product direction is genuinely unclear.
+1. **Visual design, UI, apps, games, and interactive/artistic software**:
+   - Read [skills/craftkit/SKILL.md](../skills/craftkit/SKILL.md) before writing or refactoring screens, scenes, or UI shells.
+   - Apply standards inline: honest audit triage, quiet UI chrome or clear foreground-to-background game/artistic value hierarchy, focused domain visuals, Light/Dark/System parity, accessible `<dialog>` confirmations, decision-focused dashboards and complete `Populated`/`Empty`/`Loading`/`Error` states, GPU-composited motion with zero-stall stacked crossfades and `prefers-reduced-motion` parity, platform safe areas/keyboard/gamepad/CLI conventions, RTL logical properties when present, and single-source overflow-free layouts.
+   - Never stall implementation behind questionnaires; ask at most one targeted question only if product direction is unclear.
 
-2. **Prose, documentation, commit messages, PR descriptions, and UI strings**:
-   - Lead with the decision or fact, use active voice and concrete verbs, and keep headings in plain sentence case.
-   - Avoid filler openers, theatrical closers, inflated adjectives, and buzzwords.
-   - Prefer commas, periods, colons, or parentheses instead of em or en dashes in prose and UI text. Avoid decorative emojis in technical copy and interfaces.
+2. **Performance across web, mobile, desktop, games, and backend services**:
+   - Deliver modern `AVIF`/`WebP` media with responsive `srcset`/`sizes`, idle/`img.decode()` warming, and HTTP caching on web, paired with profiled `16.67ms`/`8.33ms` frame budgets, allocation-clean hot loops, bounded caches, worker offloading, and `N+1`-free queries across systems. Never claim unmeasured timings.
 
-3. **Code editing and code reviews**:
-   - Keep comments concise (1 to 2 lines, sentence case) and focused strictly on non-obvious intent: business rules, security invariants, concurrency or protocol edge cases, performance tradeoffs, and external workarounds.
-   - Never emit section banners, step-by-step narration, or comments that restate what the code already shows.
-   - Never alter executable logic when cleaning or tightening comments.
+3. **Security, software architecture, reliability, and testing**:
+   - Validate all trust boundaries strictly, enforce default-deny server/authoritative checks, prevent SQL/command/XSS/path injection, isolate webview IPC, and keep zero hardcoded secrets or leaked PII.
+   - Separate pure core logic from frameworks, model lifecycles explicitly, apply YAGNI, guard timeouts/retries/atomic saves cleanly, and verify tests/builds after the final edit.
+
+4. **Prose, documentation, commit messages, PR descriptions, and UI strings**:
+   - Lead with the decision or fact, use active voice, plain sentence-case headings, and standard punctuation (commas, periods, colons, parentheses; zero em/en dashes, decorative emojis, or filler hype).
+
+5. **Code editing and code reviews**:
+   - Keep comments concise (1 to 2 lines, sentence case) focused strictly on non-obvious intent (business rules, security invariants, concurrency edge cases, performance tradeoffs, workarounds) with zero section banners or obvious narration.

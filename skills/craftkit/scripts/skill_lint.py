@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate CraftKit plugin manifests, skill metadata, relative links, and hygiene rules."""
+"""Validate CraftKit plugin manifests, skill metadata, relative links, coverage, and hygiene rules."""
 
 from __future__ import annotations
 
@@ -16,11 +16,13 @@ LOCAL_PATH_PATTERNS = (
     re.compile(r"[A-Za-z]:\\\\(?:Users|Windows)\\\\"),
 )
 PROSE_DASH_RE = re.compile(r"[\u2013\u2014]")
+EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 IGNORED_PARTS = {".git", "__pycache__", "node_modules", ".venv", "venv"}
+MAX_AGENTS_LINES = 45
 
 
 def strip_code_spans_and_fences(markdown: str) -> str:
-    """Remove fenced code blocks and inline code spans before scanning links or dashes."""
+    """Remove fenced code blocks and inline code spans before scanning links or prose."""
     lines = []
     in_fence = False
     for line in markdown.splitlines():
@@ -82,7 +84,28 @@ def check_skill_frontmatter(root: Path, errors: list[str]) -> None:
         errors.append("skills/craftkit/SKILL.md frontmatter must declare a non-empty 'description'")
 
 
-def check_markdown_links_and_dashes(root: Path, errors: list[str]) -> None:
+def check_agents_router_and_coverage(root: Path, errors: list[str]) -> None:
+    agents_path = root / "rules" / "AGENTS.md"
+    if agents_path.is_file():
+        line_count = len(agents_path.read_text(encoding="utf-8").splitlines())
+        if line_count > MAX_AGENTS_LINES:
+            errors.append(
+                f"rules/AGENTS.md exceeds {MAX_AGENTS_LINES} lines (found {line_count})"
+            )
+
+    ref_dir = root / "skills" / "craftkit" / "references"
+    refs = sorted(p.name for p in ref_dir.glob("*.md"))
+    skill_text = (root / "skills" / "craftkit" / "SKILL.md").read_text(encoding="utf-8")
+    readme_text = (root / "README.md").read_text(encoding="utf-8")
+
+    for ref_name in refs:
+        if ref_name not in skill_text:
+            errors.append(f"Reference module {ref_name} is not mentioned in skills/craftkit/SKILL.md")
+        if ref_name not in readme_text:
+            errors.append(f"Reference module {ref_name} is not listed in README.md")
+
+
+def check_markdown_links_and_hygiene(root: Path, errors: list[str]) -> None:
     md_files = [
         root / "README.md",
         root / "CHANGELOG.md",
@@ -102,6 +125,11 @@ def check_markdown_links_and_dashes(root: Path, errors: list[str]) -> None:
             errors.append(f"Disallowed em/en dash found in {md_path.relative_to(root)}")
 
         cleaned = strip_code_spans_and_fences(raw_text)
+        if " -- " in cleaned:
+            errors.append(f"Disallowed spaced double hyphen (' -- ') found in {md_path.relative_to(root)}")
+        if EMOJI_RE.search(cleaned):
+            errors.append(f"Disallowed decorative emoji found in {md_path.relative_to(root)}")
+
         for target in LINK_RE.findall(cleaned):
             href = target.strip().split()[0]
             if href.startswith(("http://", "https://", "mailto:", "#")):
@@ -147,7 +175,8 @@ def main(argv: list[str] | None = None) -> int:
 
     check_manifests(root, errors)
     check_skill_frontmatter(root, errors)
-    check_markdown_links_and_dashes(root, errors)
+    check_agents_router_and_coverage(root, errors)
+    check_markdown_links_and_hygiene(root, errors)
     check_local_paths(root, errors)
 
     if errors:
@@ -156,7 +185,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"CraftKit lint PASSED ({root.name}): manifests, SKILL.md, links, paths, and typography checks clean.")
+    print(f"CraftKit lint PASSED ({root.name}): manifests, SKILL.md, links, coverage, paths, and typography checks clean.")
     return 0
 
 

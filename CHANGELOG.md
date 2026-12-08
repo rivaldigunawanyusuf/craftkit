@@ -2,6 +2,13 @@
 
 All notable changes to CraftKit are recorded in this file using Semantic Versioning.
 
+## 2.1.1 (2026-12-08)
+
+### Changed
+
+- Added explicit scope-discipline rules ("no unsolicited enhancements" and "domain-scoped floor") to [rules/AGENTS.md](rules/AGENTS.md) and [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) so bugfixes, API tweaks, and small maintenance updates stay strictly surgical without injecting unrequested animations, layout redesigns, or unrelated refactors.
+- Updated [README.md](README.md), `plugin.json`, and `.claude-plugin/plugin.json` for `v2.1.1`.
+
 ## 2.1.0 (2026-12-08)
 
 ### Changed

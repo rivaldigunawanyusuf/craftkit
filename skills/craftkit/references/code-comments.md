@@ -25,7 +25,7 @@ Keep comments short (1 line, or 2 lines only when the second line carries a sepa
 | **Security or trust boundary** | `// Verify signature against raw body bytes before JSON parsing alters key order.` |
 | **Concurrency or protocol edge case** | `// Drain buffered stdout before waiting so child processes cannot deadlock on pipe full.` |
 | **Performance tradeoff** | `// Linear scan beats a hash map for <= 16 entries due to cache locality.` |
-| **External quirk or workaround** | `// Safari returns 0 clientWidth on hidden SVG containers until the next animation frame.` |
+| **External quirk or workaround** | `// Browser engine returns 0 clientWidth on hidden SVG containers until the next animation frame.` |
 
 Cut over-explained 4-line historical essays down to the single load-bearing constraint: keep the platform trap, silent failure, or protocol rule and drop version-history chatter.
 

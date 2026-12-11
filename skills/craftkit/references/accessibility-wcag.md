@@ -18,7 +18,7 @@ python3 skills/craftkit/scripts/contrast_audit.py "#52525b" "#fafafa"
 python3 skills/craftkit/scripts/contrast_audit.py --pair "#18181b:#ffffff" --pair "#71717a:#18181b" --level ui
 ```
 
-When text overlays photography, illustrations, or charts, place a gradient scrim (`rgba(9, 9, 11, 0.65)` for light text) behind the text container and measure contrast against the worst-case pixel behind the text. Always compare unrounded WCAG ratios (`4.498:1` displays as `4.50` yet still fails the `4.5:1` AA floor).
+When text overlays photography, illustrations, or charts, place a gradient scrim (`rgba(9, 9, 11, 0.65)` for light text) behind the text container and measure contrast against the worst-case pixel behind the text. Avoid the grey-on-grey trap (muted grey inks over elevated grey surfaces often drop under `4.5:1` contrast) and always compare unrounded WCAG ratios (`4.498:1` displays as `4.50` yet still fails the `4.5:1` AA floor).
 
 Never rely on color hue alone for errors, success, or status badges; pair every color cue with clear text, an icon, or a pattern so colorblind and forced-colors users receive the exact same meaning.
 
@@ -49,6 +49,9 @@ Choose native controls so keyboard navigation, screen-reader roles, and form sub
    - **Tabs**: Support `ArrowLeft`/`ArrowRight` across tab triggers (`role="tablist"`, `role="tab"`, `aria-selected`, `role="tabpanel"`).
 4. **Skip link**: Long navigation headers on full web pages should include a skip-to-content link (`<a href="#main-content">Skip to main content</a>`) visible on focus.
 5. **Confirmation dialog safety contract**: Gate consequential and irreversible actions (sign-out, deletion, state reset, RSVP reservation or cancellation, reward redemption, payment verification, subscription renewal, publishing moderation items, and campaign dispatch) behind an accessible `<dialog>` confirmation modal rather than `window.alert()` or `window.confirm()`. Keep default initial focus on `Cancel` so accidental `Enter` presses do not trigger the mutation, stack confirmation dialogs in the top layer after any parent detail `<dialog>` in DOM order, distinguish `danger` from `primary` confirmation tones, and state the specific record, amount, or recipient count inside the dialog body.
+6. **Focus not obscured (WCAG 2.2 AA 2.4.11)**: Sticky headers, fixed bottom navs, and floating banners must never hide the focused control while tabbing; apply `scroll-margin-top` and `scroll-margin-bottom` matching shell clearance.
+7. **Dragging alternatives (WCAG 2.2 AA 2.5.7)**: Pair every drag-and-drop, sortable list, or slider interaction with single-pointer click or keyboard controls (move buttons, steppers, or menu actions).
+8. **Minimum target floor**: Maintain `>= 44x44px` on touch controls and never drop compact desktop icon controls below the WCAG 2.2 AA `24x24px` target and spacing floor.
 
 ---
 
@@ -56,6 +59,6 @@ Choose native controls so keyboard navigation, screen-reader roles, and form sub
 
 - **Icon-only buttons**: Always provide an accessible name via `aria-label` (for example `aria-label="Close settings dialog"`) and mark decorative inner SVG icons with `aria-hidden="true"`.
 - **Live feedback**: Announce async toast messages, form error summaries, and loading completions using `aria-live="polite"` (or `role="alert"` for urgent validation errors).
-- **Cursor cues**: Set `cursor: pointer` once in the base CSS layer for enabled native interactive controls (`button`, `summary`, `select`, checkbox/radio labels, `[role="button"]`), since CSS resets such as Tailwind preflight default `<button>` to an arrow cursor; pair disabled controls with `cursor: not-allowed` and `disabled` or `aria-disabled="true"`.
+- **Cursor cues**: Set `cursor: pointer` once in the base CSS layer for enabled native interactive controls (`button`, `summary`, `select`, checkbox/radio labels, `[role="button"]`), since CSS resets such as utility CSS preflight resets default `<button>` to an arrow cursor; pair disabled controls with `cursor: not-allowed` and `disabled` or `aria-disabled="true"`.
 - **Zoom & mobile keyboard reflow**: Verify layouts hold cleanly at `200%` text zoom without `overflow: hidden` clipping expanding text, and ensure focused mobile form inputs scroll visibly above the on-screen keyboard with adequate bottom clearance.
 - **Document metadata**: Include `<html lang="...">`, unique `<title>`, one `<h1>` per view, valid heading nesting (`h1 -> h2 -> h3` without skipped levels), and do not disable pinch-to-zoom (`maximum-scale=1` or `user-scalable=no`).

@@ -8,6 +8,7 @@ Build software that protects user accounts, data integrity, host systems, and ru
 - **Zero SQL or command injection**: Always use parameterized queries or bound prepared statements. When invoking OS subprocesses, pass explicit argument arrays with shell disabled (`shell=false`) rather than interpolating untrusted strings into shell commands.
 - **Prevent XSS and unsafe code execution**: Never pass untrusted input into raw HTML sinks (`innerHTML`, `dangerouslySetInnerHTML`, `v-html`), `eval`, `new Function`, or unsafe binary/pickle deserializers. Sanitize unavoidable rich HTML with strict allowlist sanitizers paired with defensive Content Security Policy (`CSP`) headers.
 - **Defend against path traversal and upload abuse**: Normalize and resolve user-supplied file paths against an allowed base directory before opening or extracting archives (`../` and symlink zip-slip defense). Validate uploaded file MIME magic bytes and maximum sizes server-side, store uploads outside executable source roots, and randomize stored filenames.
+- **Web transport, third-party scripts, and external links**: Serve all page resources over HTTPS with zero mixed `http://` content, pin external CDN scripts and styles with Subresource Integrity (`integrity` plus `crossorigin`), and add `rel="noopener noreferrer"` to external `target="_blank"` links.
 
 ## 2. Authentication, authorization, and server authority
 
@@ -17,7 +18,7 @@ Build software that protects user accounts, data integrity, host systems, and ru
 
 ## 3. Desktop, mobile, and WebView isolation
 
-- **Least-privilege webview bridges (Electron, Tauri, hybrid mobile)**: Keep renderer/UI layers isolated (`contextIsolation: true`, sandboxed renderers, raw Node/filesystem access disabled in webviews). Expose only narrow, validated, capability-scoped IPC commands rather than generic SQL or shell proxies.
+- **Least-privilege webview bridges (desktop webview shells and hybrid mobile)**: Keep renderer/UI layers isolated (`contextIsolation: true`, sandboxed renderers, raw Node/filesystem access disabled in webviews). Expose only narrow, validated, capability-scoped IPC commands rather than generic SQL or shell proxies.
 - **Deep links, TLS, and OS permissions**: Treat incoming custom URL schemes and push payloads as untrusted strings before navigating or mutating state. Enforce strict TLS certificate validation in production builds and request sensitive device permissions (camera, microphone, filesystem, location) only at the moment a user triggers the feature, explaining why.
 
 ## 4. Secrets management, supply chain, and privacy

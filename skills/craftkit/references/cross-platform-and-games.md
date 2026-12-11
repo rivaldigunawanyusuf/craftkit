@@ -2,14 +2,14 @@
 
 Apply platform-native ergonomics, artistic readability, and responsive control systems across mobile apps, desktop applications, games, interactive 2D/3D works, and command-line tools. Pair visual polish here with [design-tokens.md](design-tokens.md) and [accessibility-wcag.md](accessibility-wcag.md).
 
-## 1. Mobile applications (iOS, Android, Flutter, React Native)
+## 1. Mobile applications (Native & Cross-Platform)
 
 - **Safe areas and hardware cutouts**: Respect top status bars, camera cutouts, dynamic islands, rounded screen corners, and bottom gesture/home indicators using platform safe-area insets. Keep full-bleed backgrounds edge-to-edge while keeping interactive controls strictly inside safe regions.
-- **Thumb-zone ergonomics and touch sizing**: Place primary creation, confirmation, and navigation controls within natural single-hand reach. Enforce minimum `44x44pt` (iOS) or `48x48dp` (Android) hit targets, even when the visible glyph is smaller.
+- **Thumb-zone ergonomics and touch sizing**: Place primary creation, confirmation, and navigation controls within natural single-hand reach. Enforce minimum `44x44pt` / `48x48dp` touch hit targets, even when the visible glyph is smaller.
 - **Dynamic type and orientation resilience**: Support OS font-scale settings without clipping labels or breaking card layouts. Wrap scroll containers inside flexible bounds (`flex-wrap`, dynamic heights) across portrait, landscape, foldables, and split-screen modes.
 - **Purposeful haptics and network realism**: Trigger lightweight OS feedback ticks strictly on meaningful state changes (confirmation, boundary snap, error), never on every tap. Design offline caches, retry banners, optimistic UI rollbacks, and background-to-foreground state restoration as defaults.
 
-## 2. Desktop applications (Native, Tauri, Electron, Qt)
+## 2. Desktop applications (Native & WebView Shells)
 
 - **Multi-monitor and HiDPI fidelity**: Scale crisp vector icons, canvas buffers (`devicePixelRatio`), and split-pane layouts smoothly across mixed-DPI displays and arbitrary window resize drags without clipping toolbars or collapsing panes.
 - **Keyboard-first velocity and undo history**: Provide a unified command palette (`Cmd/Ctrl+K`), discoverable menu/button keycap hints, standard OS shortcuts (Save, Close, Preferences, Find), and dependable multi-step Undo/Redo stacks on creative or document editors.

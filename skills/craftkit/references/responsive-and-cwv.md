@@ -14,7 +14,7 @@ Plan explicit layout behavior across three tiers:
 
 ### Mobile Reflow Rules
 
-1. **Content-driven multi-state breakpoints & zero horizontal overflow**: Place breakpoints where columns or cards actually stop reading cleanly rather than relying on a brittle 2-state jump that leaves tablets (`600px` to `1024px`) as an oversized single column or cramped desktop grid. Test at `360px`, `375px`, and `768px`, applying `min-w-0`, `overflow-wrap: anywhere`, and `overflow-x: auto` around wide code or data containers; never hide overflowing content with accidental `overflow: hidden` clipping.
+1. **Content-driven multi-state breakpoints & zero horizontal overflow**: Place breakpoints where columns or cards actually stop reading cleanly rather than relying on a brittle 2-state jump that leaves tablets (`600px` to `1024px`) as an oversized single column or cramped desktop grid. Test at `360px`, `375px`, and `768px`, applying `min-w-0`, `overflow-wrap: anywhere`, and `overflow-x: auto` around wide code or data containers; never hide overflowing content with accidental `overflow: hidden` clipping. Keep CSS grids fluid with `minmax()` or `auto-fit` tracks that collapse cleanly rather than locking fixed-pixel `grid-template-columns` or forcing 12-column spans onto mobile views.
 2. **Fluid typography & mobile spacing register**: Use CSS `clamp()` for large display headings (for example `font-size: clamp(1.75rem, 3vw + 1rem, 3rem)`) and step down desktop section padding (`96px`/`128px`) to compact mobile spacing so phones never scroll through tall empty gaps. Keep body text at `15px` to `16px` and avoid micro labels under `11px`.
 3. **Touch targets, spacing gaps & hover parity**: Ensure clickable links, icon buttons, pagination controls, and checkboxes provide at least `44x44px` hit targets separated by clear spacing gaps so adjacent controls do not mis-tap. Give every hover-only menu, reveal, or tooltip a tap/click equivalent with visible `:active` feedback, and label mobile menu toggles clearly (avoid bare unlabeled hamburger icons when primary navigation is hidden).
 4. **Safe viewport height**: Use `min-height: 100dvh` instead of rigid `height: 100vh` so mobile browser address bars do not clip bottom controls or create double scrollbars.
@@ -45,8 +45,13 @@ Plan explicit layout behavior across three tiers:
 - Virtualize long tables or logs exceeding ~200 rows instead of mounting thousands of DOM nodes synchronously.
 - Use CSS transitions for hover and drawer states instead of JavaScript `requestAnimationFrame` loops for basic UI state.
 
+### Web Document & Runtime Baseline
+
+- Begin HTML documents with `<!doctype html>`, `<meta charset="utf-8">`, zoom-safe `<meta name="viewport" content="width=device-width, initial-scale=1">`, and zero duplicate `id` attributes.
+- Avoid deprecated blocking APIs (`document.write`, synchronous `XHR`, `unload` listeners) and register non-canceling scroll and touch listeners with `{ passive: true }`.
+
 For modern image formats (`AVIF`/`WebP`), responsive `srcset` sizing, simultaneous zero-stall media crossfades, idle `img.decode()` warming, HTTP cache headers, and INP `50ms` task budgeting, see [performance-optimization.md](performance-optimization.md).
 
 ### Reporting Integrity
 
-Never invent or guess Lighthouse scores (`99/100`), LCP millisecond timings, or bundle size numbers. Report only real measurements obtained from running actual build, browser DevTools, or CLI tools.
+Never invent or guess synthetic audit scores (`99/100`), LCP millisecond timings, or bundle size numbers. Report only real measurements obtained from running actual build, browser DevTools, or CLI tools.

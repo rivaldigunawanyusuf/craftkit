@@ -1,7 +1,7 @@
 {
   "name": "craftkit",
   "displayName": "CraftKit",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "logo": "assets/logo.svg",
   "description": "Universal software engineering craft standards for functional and artistic software across web, mobile, desktop, games, interactive 2D/3D, APIs, and CLIs: visual craft, motion, performance, security, architecture, reliability, accessibility, writing, and comments.",
   "author": {

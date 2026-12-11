@@ -20,6 +20,7 @@ Select one visual direction matching the product character and apply it consiste
 | Product Character | Suitable Direction | Composition Focus |
 | :--- | :--- | :--- |
 | Technical, data, infrastructure | Optics on dark surface or crisp isometric schema | Clean light geometry on deep canvas backdrop |
+| Approachable B2B SaaS, fintech, operations | Flat editorial vector illustration | Crisp geometric characters or workflow objects in brand palette on clean tinted backdrop, zero baked text |
 | Editorial, heritage, publishing | Editorial photography or monochrome print/engraving | Matched paper/ink palette across type and art |
 | Warm, consumer, craft | Painted natural environment or tactile soft 3D | Calm sky/table area open for typography |
 | Commerce, hardware, finance | Studio-lit physical object render | Single isolated object with soft contact shadow |
@@ -32,7 +33,9 @@ Select one visual direction matching the product character and apply it consiste
 
 ## 4. Consent-Gated Generation & Prompt Structure
 
-Before calling any paid or external image generation tool, present the prompt, target model, and output dimensions and ask confirmation once. Store finalized assets locally inside project static directories (WebP or AVIF exported at `2x` display size with descriptive `alt` text) rather than temporary expiring links.
+Before calling any paid or external image generation tool, present the prompt, target model, and output dimensions and ask confirmation once. Store finalized assets locally inside project static directories (WebP, AVIF, or clean `@2x` PNGs with descriptive `alt` text) rather than temporary expiring links.
+
+- **Credential & QA discipline**: Read image generation API keys solely from environment variables (never hardcode keys in scripts or design specs). Visually inspect every generated file via an image reader immediately after download, regenerate any output containing garbled text, watermarks, or geometry glitches, and retry transient `5xx` errors per single failed asset instead of regenerating already-verified files. Pair multi-role RBAC cards or team collaboration strips with consistent portrait avatars rather than empty placeholder circles.
 
 If no generation tool is connected and custom hero artwork is requested, reserve an empty sized slot matching the surface ramp and container radius (no placeholder text or broken box labels) and provide the ready-to-run prompt, recommended tool type, and target filename in your final notes.
 

@@ -21,6 +21,36 @@ IGNORED_PARTS = {".git", "__pycache__", "node_modules", ".venv", "venv"}
 MAX_AGENTS_LINES = 30
 MAX_AGENTS_BYTES = 1600
 MAX_SKILL_BYTES = 6600
+DISALLOWED_BRAND_RE = re.compile(
+    r"\b("
+    + "|".join(
+        [
+            "fig" + "craft",
+            "fig" + "ma",
+            "sk" + "etch",
+            "pen" + "pot",
+            "fra" + "mer",
+            "can" + "va",
+            "photo" + "shop",
+            "illustra" + "tor",
+            "ado" + "be",
+            "atlass" + "ian",
+            "ji" + "ra",
+            "not" + "ion",
+            "str" + "ipe",
+            "tail" + "wind",
+            "light" + "house",
+            "ex" + "cel",
+            "elec" + "tron",
+            "tau" + "ri",
+            "saf" + "ari",
+            "flut" + "ter",
+            "react native",
+        ]
+    )
+    + r")\b",
+    re.IGNORECASE,
+)
 
 
 def strip_code_spans_and_fences(markdown: str) -> str:
@@ -179,6 +209,39 @@ def check_local_paths(root: Path, errors: list[str]) -> None:
                 break
 
 
+def check_brand_neutrality(root: Path, errors: list[str]) -> None:
+    targets = [
+        root / "README.md",
+        root / "CHANGELOG.md",
+        root / "rules" / "AGENTS.md",
+        root / "skills" / "craftkit" / "SKILL.md",
+        root / "plugin.json",
+        root / ".claude-plugin" / "plugin.json",
+        *sorted((root / "skills" / "craftkit" / "references").glob("*.md")),
+        *[
+            p
+            for p in sorted((root / "skills" / "craftkit" / "scripts").glob("*.py"))
+            if p.name != "skill_lint.py"
+        ],
+    ]
+    for path in targets:
+        if not path.is_file():
+            continue
+        content = path.read_text(encoding="utf-8")
+        # Ignore repo/homepage URL lines in manifests when checking prose brand neutrality.
+        if path.suffix == ".json":
+            filtered_lines = [
+                line for line in content.splitlines() if "https://" not in line and "http://" not in line
+            ]
+            content = "\n".join(filtered_lines)
+        matches = sorted({m.group(0).lower() for m in DISALLOWED_BRAND_RE.finditer(content)})
+        if matches:
+            joined = ", ".join(matches)
+            errors.append(
+                f"Third-party product/brand mention(s) in {path.relative_to(root)}: {joined}"
+            )
+
+
 def main(argv: list[str] | None = None) -> int:
     default_root = Path(__file__).resolve().parents[3]
     parser = argparse.ArgumentParser(description="Validate CraftKit repository integrity.")
@@ -193,6 +256,7 @@ def main(argv: list[str] | None = None) -> int:
     check_agents_router_and_coverage(root, errors)
     check_markdown_links_and_hygiene(root, errors)
     check_local_paths(root, errors)
+    check_brand_neutrality(root, errors)
 
     if errors:
         print("CraftKit lint FAILED:", file=sys.stderr)
@@ -200,7 +264,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"CraftKit lint PASSED ({root.name}): manifests, SKILL.md, links, coverage, paths, and typography checks clean.")
+    print(f"CraftKit lint PASSED ({root.name}): manifests, SKILL.md, links, coverage, paths, brand neutrality, and typography checks clean.")
     return 0
 
 

@@ -24,6 +24,25 @@ Every foreground/background pairing below meets WCAG 2.2 AA (`>= 4.5:1` for text
 | `status-warning` | `#b45309` | `#fbbf24` | Pending state and caution notices |
 | `status-danger` | `#b91c1c` | `#f87171` | Destructive actions and error states |
 
+### Enterprise Cobalt (Approachable B2B SaaS, Fintech, Operations)
+
+| Token Role | Light Hex | Dark Hex | Usage |
+| :--- | :--- | :--- | :--- |
+| `bg-canvas` | `#f7f8f9` | `#161a1d` | Root canvas, quiet app backdrop, subtle headers |
+| `bg-surface` | `#ffffff` | `#1d2125` | Cards, panels, dialogs, top navigation bar |
+| `bg-elevated` | `#f1f2f4` | `#22272b` | Subtle neutral chips, input wells, hover states |
+| `border-subtle` | `#dcdfe4` | `#2c333a` | Card hairlines, dividers, muted tags |
+| `border-control` | `#758195` | `#758195` | Interactive input and button outlines (`>= 3.7:1` UI contrast) |
+| `ink-primary` | `#172b4d` | `#f1f2f4` | Primary headings, body values, dark terminal strips |
+| `ink-secondary` | `#44546f` | `#b6c2cf` | Descriptions, body paragraphs, tab labels |
+| `ink-muted` | `#626f86` | `#9fadbc` | Supporting hints, timestamps, table metadata |
+| `accent-ink` | `#0055cc` | `#579dff` | Links, selected nav labels, featured pricing ink (`#e9f2ff` light tint) |
+| `accent-fill` | `#0c66e4` | `#579dff` | Primary CTA fill (pair with `#ffffff` light, `#1d2125` dark) |
+| `status-success` | `#216e4e` | `#4bce97` | Verified checks and completion pills (`#dcfff1` tint, `#7ee2b8` border) |
+| `status-warning` | `#7f5f01` | `#f5cd47` | Review gates and draft notices (`#fff7d6` tint, `#f5cd47` border) |
+| `status-danger` | `#ae2e24` | `#f87168` | Validation errors and destructive triggers (`#ffeceb` tint, `#fd9891` border) |
+| `status-info` | `#5e4db2` | `#b8acf6` | Schema, XML, and compliance badges (`#f3f0ff` tint, `#b8acf6` border) |
+
 ### Warm Stone (Editorial, Documentation, Product Landing Pages)
 
 | Token Role | Light Hex | Dark Hex | Usage |
@@ -91,6 +110,7 @@ Match typography to product domain character rather than defaulting blindly to o
 | Character | Interface Family | Optional Partner |
 | :--- | :--- | :--- |
 | Technical, exact, structured | `Geist`, `IBM Plex Sans`, `Inter` | `Geist Mono`, `IBM Plex Mono`, `JetBrains Mono` |
+| Approachable B2B SaaS, fintech | `Plus Jakarta Sans`, `Inter` | `JetBrains Mono` (`tabular-nums` for IDs, currency, code) |
 | Warm, approachable, clear | `Instrument Sans`, `DM Sans`, `Figtree` | `Instrument Serif` or `Newsreader` (display headlines only) |
 | Editorial, literary, publishing | `IBM Plex Sans` or `Instrument Sans` | `Newsreader`, `Instrument Serif`, or `Fraunces` (display only) |
 | Expressive, developer-forward | `Space Grotesk`, `Bricolage Grotesque` | Monospace face for short metadata |

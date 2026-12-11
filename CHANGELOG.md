@@ -2,6 +2,21 @@
 
 All notable changes to CraftKit are recorded in this file using Semantic Versioning.
 
+## 2.3.0 (2026-12-11)
+
+### Added
+
+- Added [skills/craftkit/references/vector-design-systems.md](skills/craftkit/references/vector-design-systems.md) defining scope-tiered (`Tier S` / `Tier M` / `Tier L`) vector canvas UI architecture, responsive reflow specs, auto-layout hygiene (`fill: "none"` wrappers, safe wrapping sizing, `tnum`, narrow-width chip budgeting), chunked batching discipline, and an audit-first pre-save QA gate.
+- Added [skills/craftkit/scripts/vector_audit.py](skills/craftkit/scripts/vector_audit.py) (zero-dependency Python 3 document-tree JSON auditor with `--expected-frames`, `--max-overflow`, `--max-hclip`, and `--json`) to detect frame count mismatches, leftover templates, sibling overlaps, zero-dimension non-dividers, copy defects, horizontal clips, and parent-child overflows before rendering screenshots.
+- Added the WCAG 2.2 AA `Enterprise Cobalt` palette ramp (`#0c66e4`, `#172b4d`, `#f7f8f9`, `#ffffff`, plus dark ramp `#161a1d` / `#1d2125`) and `Plus Jakarta Sans` + `Inter` + `JetBrains Mono` B2B SaaS pairing to [skills/craftkit/references/design-tokens.md](skills/craftkit/references/design-tokens.md).
+
+### Changed
+
+- Enriched [skills/craftkit/references/product-patterns.md](skills/craftkit/references/product-patterns.md) with scope-gated 4-pillar SaaS product completeness, [skills/craftkit/references/visual-media.md](skills/craftkit/references/visual-media.md) with flat editorial vector illustration guidance and image-generation QA hygiene, and [skills/craftkit/references/writing-and-copy.md](skills/craftkit/references/writing-and-copy.md) with 6-group anti-cliche copywriting rules, single-sighting vs cluster severity thresholds, a 4-step rewrite and survivor-audit loop, shared-context reply calibration, informal-register protection, natural domain language, and raw-token hygiene rules.
+- Strengthened [skills/craftkit/references/rtl-and-i18n.md](skills/craftkit/references/rtl-and-i18n.md) with Hebrew metrics/prefix/geresh rules and CJK (`ko`/`ja`/`zh`) typography and line-breaking specs, [skills/craftkit/references/visual-audit.md](skills/craftkit/references/visual-audit.md) with 1-3 liveliness dials, owner-conflict resolution, direct-source editing, and theme-parity guardrails, [skills/craftkit/references/accessibility-wcag.md](skills/craftkit/references/accessibility-wcag.md) with WCAG 2.2 focus-not-obscured, dragging alternatives, and 24px/44px target floors, [skills/craftkit/references/responsive-and-cwv.md](skills/craftkit/references/responsive-and-cwv.md) and [skills/craftkit/references/security-and-privacy.md](skills/craftkit/references/security-and-privacy.md) with fluid grid tracks, web document/runtime baselines, and HTTPS/SRI defaults, and [skills/craftkit/references/reference-replication.md](skills/craftkit/references/reference-replication.md) with clean-deliverable hygiene and `4x` SVG inspection.
+- Optimized [rules/AGENTS.md](rules/AGENTS.md) and [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) to keep narrow and single-frame vector UI tasks surgical without triggering multi-page scaffolds, and removed third-party product/brand mentions across skills, references, scripts, and manifests (enforced in [skills/craftkit/scripts/skill_lint.py](skills/craftkit/scripts/skill_lint.py)).
+- Updated [README.md](README.md), `plugin.json`, and `.claude-plugin/plugin.json` to `v2.3.0`.
+
 ## 2.2.1 (2026-12-08)
 
 ### Changed

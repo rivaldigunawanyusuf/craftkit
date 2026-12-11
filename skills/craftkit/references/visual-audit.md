@@ -10,7 +10,12 @@ Inspect the live rendered screen (or full HTML/component output) alongside sourc
 - **Targeted polish**: Coherent existing brand and visual structure with localized flaws. Preserve the established palette, typefaces, layout geometry, and custom artwork; fix only confirmed defects and list optional larger enhancements separately in the summary report.
 - **Already sound**: Well-proportioned, accessible, and distinct interface. Report that no overhaul is needed, suggest at most 2 to 3 measured parameter adjustments, and stop unless the user approves changes.
 
-For right-to-left locales (`ar`, `fa`, `ur`, `he`), apply [rtl-and-i18n.md](rtl-and-i18n.md) before running the layout and typography passes.
+For right-to-left (`ar`, `fa`, `ur`, `he`) or CJK (`ko`, `ja`, `zh`) locales, apply [rtl-and-i18n.md](rtl-and-i18n.md) before running the layout and typography passes.
+
+### Liveliness Dials & Owner-Direction Protocol
+
+- **Avoid sterile defaults**: Stripping visual clutter without positive direction yields a flat white/grey void (`1px` grey borders, default fonts, zero identity). Set three explicit dials (`1` Calm, `2` Balanced, `3` Bold) from `DESIGN.md` or the product brief and hold them across the whole interface: `ENERGY` (visual presence), `RHYTHM` (section and card composition variety), and `MOTION` (hover-only vs transitions/reveals vs choreographed motion). If no direction exists and the user cannot clarify, keep dials at `1 / 1 / 1` and label the output a draft without direction.
+- **Direction-vs-rule conflicts**: When `DESIGN.md` or an owner brief explicitly requests a discouraged effect (such as glow, glass surfaces, or dense card grids), do not silently obey or silently override it: name the element and conflicting rule briefly and ask whether to keep or drop it. Never challenge legitimate brand identity such as a bold palette or unusual typeface.
 
 ---
 
@@ -38,11 +43,11 @@ Apply fixes in this sequence across the active view before moving to the next la
    - Limit interface chrome to weights `400` and `500` (`600` rarely); avoid ultra-heavy `700` to `900` headings, wide-tracked `UPPERCASE` micro-labels, italics for emphasis, and negative letter spacing on text under `16px`.
    - Enable `font-variant-numeric: tabular-nums` across financial figures, metrics, dates, and table columns.
 6. **Layout & hero composition**:
-   - Keep full-bleed desktop shell geometry (`240px` to `280px` sidebar plus fluid content up to `1440px` to `1600px`) on workspace tools instead of shrinking them into narrow centered columns.
-   - Frame initial landing screens as one cohesive composition without hollow bands: prefer a calm scene hero (clear text zone + rising product preview) or an asymmetric split layout with optically centered copy, 1 primary CTA, and at most 1 secondary link. Keep top navigation quiet (brand mark, core links, 1 CTA plus text login link).
+   - Keep full-bleed desktop shell geometry (`240px` to `280px` sidebar plus fluid content up to `1440px` to `1600px`) on workspace tools instead of shrinking them into narrow centered columns. Organize app screens around the primary decision the user makes rather than stamping a boilerplate sidebar + 4 stat cards + chart + table shell everywhere.
+   - Frame initial landing screens as one cohesive composition without hollow bands: prefer a calm scene hero (clear text zone + rising product preview) or an asymmetric split layout with optically centered copy, 1 primary CTA, and at most 1 secondary link. Strip redundant eyebrow pill badges above `<h1>` that echo the headline, keep top navigation quiet (brand mark, core links, 1 CTA plus text login link), and order page sections from actual product content rather than forcing rigid template sequences (3-step explanations, 3-column highlighted pricing, or boilerplate 4-column footers when unnecessary).
    - Stack cleanly on mobile in reading order and simplify dense table/preview rows rather than scaling down unreadable `<= 10px` text.
 7. **Components & data-visualization hierarchy**:
-   - Compute nested corners with `innerRadius = max(4px, outerRadius - padding)`; reserve pills strictly for small status chips or controls where intentional, never on every button, input, and card. Replace glowing badge counters with muted monospace counts or compact `<kbd>` keycaps.
+   - Compute nested corners with `innerRadius = max(4px, outerRadius - padding)`; reserve pills strictly for small status chips or controls where intentional, never on every button, input, and card. Replace glowing badge counters with muted monospace counts or compact `<kbd>` keycaps, strip decorative colored left-edge card stripes that signal no real state, vary sibling card geometry instead of copy-pasting identical feature boxes, and avoid fake terminal windows or filler activity feeds.
    - Structure dashboards with asymmetric hierarchy: one dominant primary chart (`>= 2/3` content width, `280px` to `360px` height) paired with a narrower ranked list or summary table rather than two matching charts side by side. Choose chart geometry by data semantics (line for trend, bars for comparison, single stacked or horizontal ranked list for share, single meter for goal). Keep grids quiet, ticks monospace, and accent focused on the active series (avoid rainbow bars in single-series charts).
    - Keep compact KPI stat cards focused on clear label, large figure, comparison delta, and optional concrete domain artifact (omit filler mini-sparklines inside every stat card). Maintain distinct visual separation across table header rows, active cells, hovered rows, selected rows, and `:focus-visible` states.
 8. **Visuals & motion restraint**:
@@ -54,4 +59,7 @@ Apply fixes in this sequence across the active view before moving to the next la
 
 - Never rename the product, drop core workflow capabilities, or swap removed visual noise for another passing styling trend (unrequested glassmorphism, heavy noise overlays, or rigid grid clichés).
 - Never invent product claims, features, or fake customer metrics.
+- **Edit source files directly**: Implement and fix UI and CSS directly in source files rather than running ad-hoc external string-replace patch scripts over styles or components.
+- **Every shipped theme must work**: When shipping a theme toggle, verify contrast, focus rings, base styles, and components across every theme mode.
+- **Honest interaction verification**: Exercise interactive controls, themes, and narrow viewports and report observed behaviors directly (or state explicitly that verification came from static code inspection when a deliverable cannot be executed).
 - Run a final **substitution check**: if replacing the product name on the finished screen would still fit any unrelated software product unchanged, sharpen the headline terminology, surface tinting, focus visual, and signature UI detail so it belongs unmistakably to the active domain.

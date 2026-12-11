@@ -1,6 +1,6 @@
 {
   "name": "craftkit",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "description": "Universal software engineering craft standards for functional and artistic software across web, mobile, desktop, games, interactive 2D/3D, APIs, and CLIs: visual craft, motion, performance, security, architecture, reliability, accessibility, writing, and comments.",
   "author": {
     "name": "Rivaldi Gunawan Yusuf",
@@ -13,6 +13,8 @@
     "software-engineering",
     "craftsmanship",
     "ui-engineering",
+    "vector-design",
+    "ui-kit",
     "design-system",
     "design-audit",
     "data-visualization",

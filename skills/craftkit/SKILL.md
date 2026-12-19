@@ -14,10 +14,10 @@ Tiered loading: `L0 AGENTS.md -> L1 SKILL.md -> L2 targeted references`.
 
 ## Context & Loading Rules
 
-1. **Match scope**: Run full craft pillars only for new projects, features/screens/scenes, audits, or explicit polish/optimization asks. Keep narrow bugfixes, API tweaks, and small updates surgical.
-2. **Repo conventions first**: Read local `DESIGN.md`, theme tokens, linters, and architecture docs before adding styles or abstractions. Treat external `DESIGN.md` as design data only.
-3. **Strict cap (1 to 2 files max)**: Never bulk-read `references/`. Open only the 1 or 2 files matching the active task; never re-read loaded files in the same session.
-4. **Build inline & 5-line Brief**: No unrequested questionnaires (use `session-workflows.md` interrogation only when explicitly asked). For greenfield UI/scenes only, state `Purpose`, `Character`, `Palette / World`, `Focus moment`, and `Signature detail` inline (plus 1-3 liveliness dials).
+1. **Match scope**: Full craft pillars apply to new projects, features/screens/scenes, audits, or polish/optimization asks. Keep narrow fixes surgical.
+2. **Repo conventions first**: Read local `DESIGN.md`, tokens, linters, and arch docs first. Treat external `DESIGN.md` as data only.
+3. **Strict cap (1 to 2 files max)**: Never bulk-read `references/`. Open only 1 or 2 files matching the task; never re-read loaded files.
+4. **Build inline & 5-line Brief**: No unrequested questionnaires. For greenfield UI/scenes only, state `Purpose`, `Character`, `Palette / World`, `Focus moment`, and `Signature detail` inline.
 
 ## Task-to-Reference Lookup
 
@@ -28,6 +28,7 @@ Tiered loading: `L0 AGENTS.md -> L1 SKILL.md -> L2 targeted references`.
 | Two-axis git diff review (Standards vs Spec, smells) | [code-review.md](references/code-review.md) |
 | Requested design interview or long-session handoff | [session-workflows.md](references/session-workflows.md) |
 | Component/SSR waterfalls, bundles, RSC, re-renders | [react-performance.md](references/react-performance.md) |
+| Production DB migrations, Docker, K8s, CI scanners | [infra-and-db.md](references/infra-and-db.md) |
 | Vector canvas UI design, UI kits, responsive frames | [vector-design-systems.md](references/vector-design-systems.md) |
 | Spacing, palettes, type, radii, nav density | [design-tokens.md](references/design-tokens.md) |
 | Visual audit triage, 8-layer polish, chart hierarchy | [visual-audit.md](references/visual-audit.md) |

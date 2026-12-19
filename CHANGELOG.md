@@ -2,6 +2,17 @@
 
 All notable changes to CraftKit are recorded in this file using Semantic Versioning.
 
+## 2.5.0 (2026-12-19)
+
+### Added
+
+- Added [skills/craftkit/references/infra-and-db.md](skills/craftkit/references/infra-and-db.md) covering relational database pooling, concurrent indexing, expand-and-contract migrations, hardened multi-stage containers, orchestration HA/probes/security contexts, and deterministic stack-level CI scanners.
+
+### Changed
+
+- Updated [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) within the L1 byte budget to route all 24 reference modules.
+- Updated [README.md](README.md), `plugin.json`, and `.claude-plugin/plugin.json` to `v2.5.0`.
+
 ## 2.4.0 (2026-12-19)
 
 ### Added

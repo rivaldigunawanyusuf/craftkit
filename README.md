@@ -1,6 +1,6 @@
 # CraftKit
 
-CraftKit is a multi-platform AI agent skill and plugin (`v2.3.0`) defining token-efficient, universal software engineering standards for both functional reliability and artistic polish across **websites, web apps, mobile apps, desktop applications, games, interactive 2D/3D experiences, backend services, and CLI tools**.
+CraftKit is a multi-platform AI agent skill and plugin (`v2.4.0`) defining token-efficient, universal software engineering standards for both functional reliability and artistic polish across **websites, web apps, mobile apps, desktop applications, games, interactive 2D/3D experiences, backend services, and CLI tools**.
 
 ## What is included
 
@@ -17,6 +17,11 @@ Consult [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) first, then open on
 
 | Reference | Scope | When to read |
 | :--- | :--- | :--- |
+| [minimal-change.md](skills/craftkit/references/minimal-change.md) | 6-step smallest-complete-change ladder, assumption surfacing, surgical diff discipline, deferred `shortcut:` markers, and non-negotiable floor | Scoping edits, refactors, dependency choices, or preventing over-engineering |
+| [debugging-and-tdd.md](skills/craftkit/references/debugging-and-tdd.md) | 4-phase root-cause debugging, 3-fix stop rule, Red-Green-Refactor TDD cycle, and fresh-evidence pre-completion verification gate | Investigating bugs/failures, writing logic test-first, or verifying completion |
+| [code-review.md](skills/craftkit/references/code-review.md) | Two-axis parallel diff review (Standards with 12 refactoring smells vs Spec conformance), separate unranked reports | Reviewing branches, pull requests, or diffs since a fixed git reference |
+| [session-workflows.md](skills/craftkit/references/session-workflows.md) | Explicit-request design interrogation and temporary-directory long-session handoff documents with staleness checks | Stress-testing a design when asked, or transferring a long session |
+| [react-performance.md](skills/craftkit/references/react-performance.md) | Async waterfall elimination, bundle/barrel control, SSR/RSC caching and prop discipline, re-render hygiene, and hot-path JS | Building or optimizing component-based web apps and server-rendered routes |
 | [vector-design-systems.md](skills/craftkit/references/vector-design-systems.md) | Scope-tiered (`Tier S`/`M`/`L`) vector canvas blueprint (`Cover`, 4-board `Design System & UI Kit`, `Desktop 1440px`/`Tablet 834px`/`Mobile 390px` + optional `Landing Page`), reflow rules, chunked batching, and JSON-first QA | Creating or revising vector UI frames, UI kits, and multi-breakpoint systems |
 | [design-tokens.md](skills/craftkit/references/design-tokens.md) | 4px spacing scale, `Cool Slate`/`Enterprise Cobalt`/`Warm Stone`/`Deep Ink` ramps, nav density, typeface pairings, nested radii, duration tokens | Setting or auditing visual tokens and shell density |
 | [visual-audit.md](skills/craftkit/references/visual-audit.md) | 3-tier audit triage, 1-3 liveliness dials (anti-sterility & owner-conflict rules), 8-layer polish sequence, chart hierarchy, direct-source & theme-parity guardrails | Reviewing existing UI or polishing generic templates |
@@ -39,7 +44,7 @@ Consult [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) first, then open on
 ## How CraftKit works
 
 1. **Two-mode L0 scope gate (`<= 1.6 KB`)**: [rules/AGENTS.md](rules/AGENTS.md) sits in the static cached system prefix as an ultra-lean gate: on small bugfixes, API updates, narrow single-frame vector edits, or routine maintenance, CraftKit stays inactive so edits remain surgical with zero unrequested enhancements; Craft Mode opens [SKILL.md](skills/craftkit/SKILL.md) automatically only for new projects, new features/screens/scenes, audits, or explicit optimization/polish requests.
-2. **Compact L1 kernel with strict reference cap**: [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) (`<= 6.6 KB`, ~1,600 tokens) loads only for new screens, architecture/security/performance passes, or audits, and maps tasks to at most 1 or 2 targeted `references/` guides instead of bulk-loading all 18 manuals.
+2. **Compact L1 kernel with strict reference cap**: [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) (`<= 6.6 KB`, ~1,600 tokens) loads only for new screens, architecture/security/performance passes, or audits, and maps tasks to at most 1 or 2 targeted `references/` guides instead of bulk-loading all 23 manuals.
 3. **Pre-delivery QA**: Before wrapping up, agents verify relevant builds/tests, security hygiene, real measured performance/frame/cache checks, hex contrast via `contrast_audit.py`, document-tree geometry/copy via `vector_audit.py` before targeted `@2x` PNG inspection, multi-viewport/platform ergonomics, reduced-motion safety, and honest reporting.
 
 ## Repository structure
@@ -58,17 +63,22 @@ craftkit/
 │       ├── references/
 │       │   ├── accessibility-wcag.md      # WCAG 2.2 AA & keyboard contracts
 │       │   ├── code-comments.md           # Signal-only comment rules
+│       │   ├── code-review.md             # Two-axis Standards vs Spec diff review
 │       │   ├── cross-platform-and-games.md # Mobile, desktop, game feel, audio & CLI craft
+│       │   ├── debugging-and-tdd.md       # Root-cause debugging, TDD & verification gate
 │       │   ├── design-tokens.md           # Spacing, color ramps, type, radii, motion tokens
+│       │   ├── minimal-change.md          # Smallest-complete-change & surgical diff rules
 │       │   ├── vector-design-systems.md   # Scope-tiered UI kits, breakpoints & vector hygiene
 │       │   ├── motion-and-animation.md    # Motion tiers, media swaps, dialogs, reduced motion
 │       │   ├── performance-optimization.md # AVIF/WebP media, pre-decode, caching, INP
 │       │   ├── product-patterns.md        # Dashboards, portals, confirmations, exports
+│       │   ├── react-performance.md       # Component/SSR waterfalls, bundles & re-renders
 │       │   ├── reference-replication.md   # 1:1 clones, measured DESIGN.md, zoom checks
 │       │   ├── reliability-and-testing.md # Fault tolerance, atomic saves, test strategy
 │       │   ├── responsive-and-cwv.md      # Breakpoints, clearance, touch targets, CWV
 │       │   ├── rtl-and-i18n.md            # RTL mirroring, bidi isolation, script typography
 │       │   ├── security-and-privacy.md    # Trust boundaries, auth, IPC isolation, secrets
+│       │   ├── session-workflows.md       # Design interrogation & session handoffs
 │       │   ├── software-architecture.md   # Boundaries, state machines, YAGNI, schemas
 │       │   ├── systems-performance.md     # Frame budgets, GC, batching, concurrency, queries
 │       │   ├── visual-audit.md            # 3-tier audit triage, 8-layer polish, chart hierarchy

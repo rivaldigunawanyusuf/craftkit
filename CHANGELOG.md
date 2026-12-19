@@ -2,6 +2,21 @@
 
 All notable changes to CraftKit are recorded in this file using Semantic Versioning.
 
+## 2.4.0 (2026-12-19)
+
+### Added
+
+- Added [skills/craftkit/references/minimal-change.md](skills/craftkit/references/minimal-change.md) defining the 6-step smallest-complete-change ladder, assumption surfacing, surgical diff rules, deferred `shortcut:` markers, operating intensity levels, and non-negotiable safety floor.
+- Added [skills/craftkit/references/debugging-and-tdd.md](skills/craftkit/references/debugging-and-tdd.md) defining 4-phase root-cause debugging with the three-fix stop rule, Red-Green-Refactor TDD, and the fresh-evidence pre-completion verification gate.
+- Added [skills/craftkit/references/code-review.md](skills/craftkit/references/code-review.md) defining two-axis parallel diff review (Standards with 12 refactoring smells vs Spec conformance) with separate unranked reporting.
+- Added [skills/craftkit/references/session-workflows.md](skills/craftkit/references/session-workflows.md) defining explicit-request design interrogation (kept separate from the default inline 5-line Brief) and temporary-directory long-session handoffs with staleness warnings and secret redaction.
+- Added [skills/craftkit/references/react-performance.md](skills/craftkit/references/react-performance.md) defining prioritized performance rules for async waterfalls, bundle size control, SSR/RSC caching and prop boundaries, client fetching/storage, re-render hygiene, and hot-path JavaScript.
+
+### Changed
+
+- Updated [rules/AGENTS.md](rules/AGENTS.md) and [skills/craftkit/SKILL.md](skills/craftkit/SKILL.md) within strict L0/L1 byte budgets to route demand-driven tasks across all 23 reference modules without overlap.
+- Updated [README.md](README.md), `plugin.json`, and `.claude-plugin/plugin.json` to `v2.4.0`.
+
 ## 2.3.0 (2026-12-11)
 
 ### Added
